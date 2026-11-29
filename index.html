@@ -39,7 +39,24 @@ nav a:not(.on):hover{color:var(--gold)}
 /* hero */
 .hero{position:relative;background:linear-gradient(90deg,#0a1628 0%,#0b1a2e 55%,#1d2f2e 80%,#2b3f33 100%);color:#fff;overflow:hidden;min-height:515px}
 .hero .photo{position:absolute;right:0;top:0;height:100%;width:min(46%,560px);background:url(shihab.jpg) right top/cover no-repeat;
--webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%);mask-image:linear-gradient(to right,transparent 0,#000 14%)}
+
+-webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0,0,0,0.10) 15%,
+    rgba(0,0,0,0.45) 35%,
+    rgba(0,0,0,0.80) 50%,
+    #000 65%
+);
+mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0,0,0,0.10) 15%,
+    rgba(0,0,0,0.45) 35%,
+    rgba(0,0,0,0.80) 50%,
+    #000 65%
+);
+}
 .hero .in{position:relative;max-width:1240px;margin:auto;padding:90px 28px 70px}
 .hello{font-size:40px;font-weight:400;opacity:.9;margin:0 0 4px}
 .hero h1{font-size:clamp(44px,7vw,82px);font-weight:900;line-height:1.1;color:#fff}
