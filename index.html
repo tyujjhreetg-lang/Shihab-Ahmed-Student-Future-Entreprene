@@ -139,6 +139,171 @@ nav ul.open{display:flex}
 .thanks{margin:0;padding:18px 28px 0;text-align:center;font-size:16px;opacity:.85}
 @media(max-width:900px){.two{grid-template-columns:1fr}.edu{padding:22px}}
 @media(max-width:480px){.chips{grid-template-columns:1fr}}
+    
+/* ===== PROJECTS SECTION ===== */
+
+.projects {
+  padding: 40px 0;
+}
+
+.project-intro {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+  line-height: 1.7;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+  min-width: 0;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(10,22,40,.13);
+}
+
+.project-preview {
+  min-height: 155px;
+  padding: 20px 12px;
+  background: linear-gradient(135deg,#07152b,#1c3458);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+.project-preview span {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.project-preview h3 {
+  color: #fff;
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.project-preview p {
+  color: #d5dfef;
+  font-size: 12px;
+  margin: 0;
+}
+
+.project-content {
+  padding: 18px;
+}
+
+.project-content h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.project-tags span {
+  color: var(--navy);
+  border: 1px solid var(--navy);
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.project-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.project-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.project-buttons a:hover {
+  transform: translateY(-2px);
+  opacity: .85;
+}
+
+.project-buttons a:last-child {
+  background: var(--navy);
+  color: #fff;
+  border: 1px solid var(--gold);
+}
+
+.coming-label {
+  display: inline-block;
+  color: #986600;
+  background: #ffedbd;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .projects-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .project-preview {
+    min-height: 145px;
+  }
+
+  .project-content {
+    padding: 16px;
+  }
+
+  .project-buttons a {
+    padding: 10px 12px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -194,7 +359,63 @@ nav ul.open{display:flex}
 </section>
 
 <section class="sec two"><div><h2>My Goals</h2><ul class="goals"><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Complete my education successfully.</li><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Develop technical and digital skills.</li><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Gain practical knowledge and experience.</li><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Explore entrepreneurship and business opportunities.</li><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Build something meaningful for the future.</li><li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500L6 12l1.400-1.400 3.100 3.100 6.100-6.100L18 9z"/></svg>Become a responsible and successful entrepreneur.</li></ul></div><div class="vision"><h2>My Vision</h2><p>To learn, grow, create, and contribute something valuable to society.</p></div></section>
-<section class="sec" id="projects"><h2>My Projects</h2><div class="proj"><p>I am interested in exploring digital projects, creative work, technology, and new ideas. This section will showcase my work, learning experiences, and future projects.</p></div></section>
+
+<section class="sec projects" id="projects">
+  <h2>My Projects</h2>
+  <p class="project-intro">Explore my work, creativity and digital journey.</p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-preview">
+        <span>⚡</span>
+        <h3>Shihab Ahmed</h3>
+        <p>Personal Portfolio Website</p>
+      </div>
+      <div class="project-content">
+        <h3>Shihab Ahmed Personal Website</h3>
+        <p>My official personal website showcasing my background, education, interests and goals.</p>
+        <div class="project-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <div class="project-buttons">
+          <a href="https://tyujjhreetg-lang.github.io/Shihab-Ahmed-/" target="_blank" rel="noopener noreferrer">↗ Live Demo</a>
+          <a href="https://github.com/tyujihreetg-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-preview">
+        <span>💻</span>
+        <h3>Future Project</h3>
+        <p>New ideas are coming</p>
+      </div>
+      <div class="project-content">
+        <h3>Upcoming Project</h3>
+        <p>I am continuously learning and working on new technology and creative projects.</p>
+        <span class="coming-label">Coming Soon</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-preview">
+        <span>🚀</span>
+        <h3>Creative Work</h3>
+        <p>Building something meaningful</p>
+      </div>
+      <div class="project-content">
+        <h3>Future Creations</h3>
+        <p>More projects and digital creations will be showcased here.</p>
+        <span class="coming-label">Coming Soon</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <section class="connect" id="contact">
 <svg viewBox="0 0 24 24"><path d="M14 2c4 0 8 1 8 1s1 4 0 8c-1 3-4 6-7 7l-2-2-4-4-2-2c1-3 4-6 7-8zm1.5 4a2 2 0 100 4 2 2 0 000-4zM6 15l3 3-3 1-1 3-1-4zm-3 3l1 4-4 0z"/></svg>
 <div class="t"><h2>Let’s Connect</h2><p>Feel free to connect with me for professional discussions, creative collaboration, or future opportunities.</p><p class="mail">shihabtyujjhr@gmail.com</p></div>
