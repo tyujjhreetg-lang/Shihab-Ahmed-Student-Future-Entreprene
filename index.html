@@ -566,14 +566,7 @@ const translations = {
   }
 
   changeLanguage(savedLanguage);
-</script>
-```[cite: 3, 4]
 
-### আপনি যে বিষয়গুলো একটু মিলিয়ে নেবেন
-* **HTML-এ সিলেক্টর:** উপরের কোডে `institutionLabel`, `institutionVal`, `countryLabel`, `countryVal` যোগ করা হয়েছে (`[cite: 3, 4]`)। আপনার HTML-এ ওই ঘরগুলোর ক্লাস নাম ভিন্ন হলে (যেমন টেবিলের `td` বা `span`), সেই অনুযায়ী সিলেক্টরটি (`.institution-label` ইত্যাদি) মিলিয়ে দিন।
-* **ল্যাঙ্গুয়েজ সিলেক্টর (`#languageSelect`):** প্রথম স্ক্রিনশটে উপরের ডানদিকে `বাংলা` বাটন/ড্রপডাউন দেখা যাচ্ছে (`[cite: 1]`)। সেটি যদি `<select id="languageSelect">` না হয়ে `<button>` হয়, তাহলে `change` ইভেন্টের বদলে `click` ইভেন্ট দিয়ে `changeLanguage("bn")` / `changeLanguage("en")` কল করতে হবে।
-
-কোডটি সেভ ও কমিট করার পরও যদি কোনো নির্দিষ্ট অংশ না বদলায় বা কোনো এরর দেখায়, তাহলে সেই অংশের HTML লাইনগুলো বা এরর মেসেজটি দিলে আমি তাৎক্ষণিক ঠিক করে দেব।
 
 </body>
 </html>
