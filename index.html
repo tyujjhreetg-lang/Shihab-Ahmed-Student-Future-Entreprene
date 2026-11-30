@@ -459,8 +459,8 @@ nav ul.open{display:flex}
 </section>
 
 <footer><p class="thanks">Thank you for visiting my personal website.</p><div><span>© 2026 <b>Shihab Ahmed</b>. All rights reserved.</span><small>Made with care in Bangladesh.</small></div></footer>
-</body>
-</html>
+    </footer>
+
 <script>
 const translations = {
   en: {
@@ -468,28 +468,26 @@ const translations = {
     hello: "Hello, I'm",
     role: "Student & Future Entrepreneur",
     tag: "Learning Today, Building Tomorrow.",
-    welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.",
+    welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals and vision.",
     about: "About Me",
     education: "Education",
     interests: "My Interests",
-    goals: "My Goals",
     projects: "My Projects",
-    contact: "Let's Connect",
-    vision: "My Vision"
+    contact: "Let's Connect!",
+    thanks: "Thank you for visiting my personal website."
   },
   bn: {
     nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
     hello: "হ্যালো, আমি",
     role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
-    tag: "আজ শিখছি, আগামী গড়ছি।",
-    welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং সৃজনশীল যাত্রা সম্পর্কে জানতে পারবেন।",
+    tag: "আজ শিখছি, আগামী গড়ছি।",
+    welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং ভবিষ্যৎ পরিকল্পনা সম্পর্কে জানতে পারবেন।",
     about: "আমার সম্পর্কে",
     education: "শিক্ষাজীবন",
     interests: "আমার আগ্রহ",
-    goals: "আমার লক্ষ্য",
-    projects: "আমার প্রজেক্ট",
+    projects: "আমার প্রজেক্টসমূহ",
     contact: "যোগাযোগ করুন",
-    vision: "আমার স্বপ্ন"
+    thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।"
   }
 };
 
@@ -497,40 +495,51 @@ const languageSelect = document.getElementById("languageSelect");
 
 function changeLanguage(lang) {
   const t = translations[lang];
+  if (!t) return;
 
   document.documentElement.lang = lang;
 
-  document.querySelectorAll("#m a").forEach((el, i) => {
-    if (t.nav[i]) el.textContent = t.nav[i];
+  document.querySelectorAll("#m a").forEach((a, i) => {
+    if (t.nav[i]) a.textContent = t.nav[i];
   });
 
-  document.querySelector(".hello").textContent = t.hello;
+  const setText = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el) el.textContent = value;
+  };
 
-  document.querySelector(".role").textContent = t.role;
-  document.querySelector(".tag").textContent = t.tag;
-  document.querySelector(".welcome").textContent = t.welcome;
+  setText(".hello", t.hello);
+  setText(".role", t.role);
+  setText(".tag", t.tag);
+  setText(".welcome", t.welcome);
+  setText(".about h2", t.about);
+  setText(".sec h2", t.education);
+  set(".mid h2", t.interests);
+  setText(".projects h2", t.projects);
+  setText(".connect h2", t.contact);
+  setText(".thanks", t.thanks);
 
-  document.querySelector(".about h2").textContent = t.about;
-  document.querySelector("#education h2").textContent = t.education;
-  document.querySelector(".mid h2").textContent = t.interests;
-  document.querySelector(".sec.two h2").textContent = t.goals;
-  document.querySelector("#projects h2").textContent = t.projects;
-  document.querySelector(".connect h2").textContent = t.contact;
-
-  const vision = document.querySelector(".vision h2");
-  if (vision) vision.textContent = t.vision;
-
-  localStorage.setItem("preferredLanguage", lang);
+  try {
+    localStorage.setItem("preferredLanguage", lang);
+  } catch (e) {}
 }
 
 languageSelect.addEventListener("change", function() {
   changeLanguage(this.value);
 });
 
-const savedLanguage =
-  localStorage.getItem("preferredLanguage") || "en";
+let savedLanguage = "en";
+
+try {
+  savedLanguage = localStorage.getItem("preferredLanguage") || "en";
+} catch (e) {}
 
 languageSelect.value = savedLanguage;
 changeLanguage(savedLanguage);
+setText(".mid h2", t.interests);
 </script>
+
+</body>
+</html>
+
 
