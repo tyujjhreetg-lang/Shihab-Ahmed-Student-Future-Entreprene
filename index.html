@@ -463,105 +463,118 @@ nav ul.open{display:flex}
 
 <script>
 <script>
-const translations = {
-  en: {
-    nav: ["Home", "About", "Education", "Projects", "Contact"],
-    hello: "Hello, I'm",
-    role: "Student & Future Entrepreneur",
-    tag: "Learning Today, Building Tomorrow.",
-    welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and future plans.",
-    about: "About Me",
-    aboutDesc: "I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.",
-    education: "Education",
-    degree: "Diploma in Engineering",
-    dept: "Telecommunication",
-    institutionLabel: "Institution",
-    institutionVal: "Tangail Polytechnic Institute",
-    countryLabel: "Country",
-    countryVal: "Bangladesh",
-    eduNote: "I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.",
-    interests: "My Interests",
-    projects: "My Projects",
-    projectIntro: "Explore my work, creativity and digital journey.",
-    contact: "Let's Connect!",
-    thanks: "Thank you for visiting my personal website."
-  },
-  bn: {
-    nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
-    hello: "হ্যালো, আমি",
-    role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
-    tag: "আজ শিখছি, আগামী গড়ছি।",
-    welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং ভবিষ্যৎ পরিকল্পনা সম্পর্কে জানতে পারবেন।",
-    about: "আমার সম্পর্কে",
-    aboutDesc: "আমি শিহাব আহমেদ, বাংলাদেশের একজন শিক্ষার্থী; প্রযুক্তি, উদ্যোক্তা এবং ডিজিটাল সৃজনশীলতায় আমার আগ্রহ রয়েছে।",
-    education: "শিক্ষাজীবন",
-    degree: "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং",
-    dept: "টেলিকমিউনিকেশন",
-    institutionLabel: "প্রতিষ্ঠান",
-    institutionVal: "টাঙ্গাইল পলিটেকনিক ইনস্টিটিউট",
-    countryLabel: "দেশ",
-    countryVal: "বাংলাদেশ",
-    eduNote: "ভবিষ্যতের জন্য কারিগরি জ্ঞান, ব্যবহারিক দক্ষতা এবং সৃজনশীল চিন্তাভাবনা গড়ে তোলার পাশাপাশি আমি আমার শিক্ষাজীবন চালিয়ে যাচ্ছি।",
-    interests: "আমার আগ্রহ",
-    projects: "আমার প্রজেক্টসমূহ",
-    projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
-    contact: "যোগাযোগ করুন",
-    thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।"
+  const translations = {
+    en: {
+      nav: ["Home", "About", "Education", "Projects", "Contact"],
+      hello: "Hello, I'm",
+      role: "Student & Future Entrepreneur",
+      tag: "Learning Today, Building Tomorrow.",
+      welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.",
+      about: "About Me",
+      aboutDesc: "I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.",
+      education: "Education",
+      degree: "Diploma in Engineering",
+      dept: "Telecommunication",
+      institutionLabel: "Institution",
+      institutionVal: "Tangail Polytechnic Institute",
+      countryLabel: "Country",
+      countryVal: "Bangladesh",
+      eduNote: "I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.",
+      interests: "My Interests",
+      projects: "My Projects",
+      projectIntro: "Explore my work, creativity and digital journey.",
+      contact: "Let's Connect!",
+      thanks: "Thank you for visiting my personal website."
+    },
+    bn: {
+      nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
+      hello: "হ্যালো, আমি",
+      role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
+      tag: "আজ শিখছি, আগামী গড়ছি।",
+      welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং সৃজনশীল পরিকল্পনা সম্পর্কে জানতে পারবেন।",
+      about: "আমার সম্পর্কে",
+      aboutDesc: "আমি শিহাব আহমেদ, বাংলাদেশের একজন শিক্ষার্থী; প্রযুক্তি, উদ্যোক্তা এবং ডিজিটাল সৃজনশীলতায় আমার আগ্রহ রয়েছে।",
+      education: "শিক্ষাজীবন",
+      degree: "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং",
+      dept: "টেলিকমিউনিকেশন",
+      institutionLabel: "প্রতিষ্ঠান",
+      institutionVal: "টাঙ্গাইল পলিটেকনিক ইনস্টিটিউট",
+      countryLabel: "দেশ",
+      countryVal: "বাংলাদেশ",
+      eduNote: "ভবিষ্যতের জন্য কারিগরি জ্ঞান, ব্যবহারিক দক্ষতা এবং সৃজনশীল চিন্তাভাবনা বাড়াতে শেখার পাশাপাশি আমি আমার শিক্ষাজীবন চালিয়ে যাচ্ছি।",
+      interests: "আমার আগ্রহ",
+      projects: "আমার প্রজেক্টসমূহ",
+      projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
+      contact: "যোগাযোগ করুন",
+      thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।"
+    }
+  };
+
+  const languageSelect = document.getElementById("languageSelect");
+
+  const setText = (selector, value) => {
+    const el = document.querySelector(selector);
+    if (el && value !== undefined) {
+      el.textContent = value;
+    }
+  };
+
+  function changeLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("nav a").forEach((a, i) => {
+      if (t.nav[i]) a.textContent = t.nav[i];
+    });
+
+    setText(".hello", t.hello);
+    setText(".role", t.role);
+    setText(".tag", t.tag);
+    setText(".welcome", t.welcome);
+    setText(".about h2", t.about);
+    setText(".about p", t.aboutDesc);
+    setText(".sec h2", t.education);
+    setText(".edu h3", t.degree);
+    setText(".edu .dept", t.dept);
+    setText(".institution-label", t.institutionLabel);
+    setText(".institution-val", t.institutionVal);
+    setText(".country-label", t.countryLabel);
+    setText(".country-val", t.countryVal);
+    setText(".note", t.eduNote);
+    setText(".mid h2", t.interests);
+    setText(".projects h2", t.projects);
+    setText(".project-intro", t.projectIntro);
+    setText(".connect h2", t.contact);
+    setText(".thanks", t.thanks);
+
+    try {
+      localStorage.setItem("preferredLanguage", lang);
+    } catch (e) {}
   }
-};
 
-const languageSelect = document.getElementById("languageSelect");
-
-const setText = (selector, value) => {
-  const el = document.querySelector(selector);
-  if (el && value !== undefined) {
-    el.textContent = value;
-  }
-};
-
-function changeLanguage(lang) {
-  const t = translations[lang];
-  if (!t) return;
-
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll("#nav a").forEach((a, i) => {
-    if (t.nav[i]) a.textContent = t.nav[i];
-  });
-
-  setText(".hello", t.hello);
-  setText(".role", t.role);
-  setText(".tag", t.tag);
-  setText(".welcome", t.welcome);
-  setText(".about h2", t.about);
-  setText(".about p", t.aboutDesc);
-  setText(".sec h2", t.education);
-  setText(".edu h3", t.degree);
-  setText(".edu .dept", t.dept);
-  setText(".note", t.eduNote);
-  setText(".mid h2", t.interests);
-  setText(".projects h2", t.projects);
-  setText(".project-intro", t.projectIntro);
-  setText(".connect h2", t.contact);
-  setText(".thanks", t.thanks);
-
+  let savedLanguage = "en";
   try {
-    localStorage.setItem("preferredLanguage", lang);
+    savedLanguage = localStorage.getItem("preferredLanguage") || "en";
   } catch (e) {}
-}
 
-languageSelect.addEventListener("change", function () {
-  changeLanguage(this.value);
-});
+  if (languageSelect) {
+    languageSelect.value = savedLanguage;
+    languageSelect.addEventListener("change", function () {
+      changeLanguage(this.value);
+    });
+  }
 
-let savedLanguage = "en";
-try {
-  savedLanguage = localStorage.getItem("preferredLanguage") || "en";
-} catch (e) {}
-
-languageSelect.value = savedLanguage;
-changeLanguage(savedLanguage);
+  changeLanguage(savedLanguage);
 </script>
+```[cite: 3, 4]
+
+### আপনি যে বিষয়গুলো একটু মিলিয়ে নেবেন
+* **HTML-এ সিলেক্টর:** উপরের কোডে `institutionLabel`, `institutionVal`, `countryLabel`, `countryVal` যোগ করা হয়েছে (`[cite: 3, 4]`)। আপনার HTML-এ ওই ঘরগুলোর ক্লাস নাম ভিন্ন হলে (যেমন টেবিলের `td` বা `span`), সেই অনুযায়ী সিলেক্টরটি (`.institution-label` ইত্যাদি) মিলিয়ে দিন।
+* **ল্যাঙ্গুয়েজ সিলেক্টর (`#languageSelect`):** প্রথম স্ক্রিনশটে উপরের ডানদিকে `বাংলা` বাটন/ড্রপডাউন দেখা যাচ্ছে (`[cite: 1]`)। সেটি যদি `<select id="languageSelect">` না হয়ে `<button>` হয়, তাহলে `change` ইভেন্টের বদলে `click` ইভেন্ট দিয়ে `changeLanguage("bn")` / `changeLanguage("en")` কল করতে হবে।
+
+কোডটি সেভ ও কমিট করার পরও যদি কোনো নির্দিষ্ট অংশ না বদলায় বা কোনো এরর দেখায়, তাহলে সেই অংশের HTML লাইনগুলো বা এরর মেসেজটি দিলে আমি তাৎক্ষণিক ঠিক করে দেব।
 
 </body>
 </html>
