@@ -462,17 +462,27 @@ nav ul.open{display:flex}
     </footer>
 
 <script>
+<script>
 const translations = {
   en: {
     nav: ["Home", "About", "Education", "Projects", "Contact"],
     hello: "Hello, I'm",
     role: "Student & Future Entrepreneur",
     tag: "Learning Today, Building Tomorrow.",
-    welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals and vision.",
+    welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and future plans.",
     about: "About Me",
+    aboutDesc: "I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.",
     education: "Education",
+    degree: "Diploma in Engineering",
+    dept: "Telecommunication",
+    institutionLabel: "Institution",
+    institutionVal: "Tangail Polytechnic Institute",
+    countryLabel: "Country",
+    countryVal: "Bangladesh",
+    eduNote: "I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.",
     interests: "My Interests",
     projects: "My Projects",
+    projectIntro: "Explore my work, creativity and digital journey.",
     contact: "Let's Connect!",
     thanks: "Thank you for visiting my personal website."
   },
@@ -480,12 +490,21 @@ const translations = {
     nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
     hello: "হ্যালো, আমি",
     role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
-    tag: "আজ শিখছি, আগামী গড়ছি।",
+    tag: "আজ শিখছি, আগামী গড়ছি।",
     welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং ভবিষ্যৎ পরিকল্পনা সম্পর্কে জানতে পারবেন।",
     about: "আমার সম্পর্কে",
+    aboutDesc: "আমি শিহাব আহমেদ, বাংলাদেশের একজন শিক্ষার্থী; প্রযুক্তি, উদ্যোক্তা এবং ডিজিটাল সৃজনশীলতায় আমার আগ্রহ রয়েছে।",
     education: "শিক্ষাজীবন",
+    degree: "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং",
+    dept: "টেলিকমিউনিকেশন",
+    institutionLabel: "প্রতিষ্ঠান",
+    institutionVal: "টাঙ্গাইল পলিটেকনিক ইনস্টিটিউট",
+    countryLabel: "দেশ",
+    countryVal: "বাংলাদেশ",
+    eduNote: "ভবিষ্যতের জন্য কারিগরি জ্ঞান, ব্যবহারিক দক্ষতা এবং সৃজনশীল চিন্তাভাবনা গড়ে তোলার পাশাপাশি আমি আমার শিক্ষাজীবন চালিয়ে যাচ্ছি।",
     interests: "আমার আগ্রহ",
     projects: "আমার প্রজেক্টসমূহ",
+    projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
     contact: "যোগাযোগ করুন",
     thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।"
   }
@@ -493,29 +512,36 @@ const translations = {
 
 const languageSelect = document.getElementById("languageSelect");
 
+const setText = (selector, value) => {
+  const el = document.querySelector(selector);
+  if (el && value !== undefined) {
+    el.textContent = value;
+  }
+};
+
 function changeLanguage(lang) {
   const t = translations[lang];
   if (!t) return;
 
   document.documentElement.lang = lang;
 
-  document.querySelectorAll("#m a").forEach((a, i) => {
+  document.querySelectorAll("#nav a").forEach((a, i) => {
     if (t.nav[i]) a.textContent = t.nav[i];
   });
-
-  const setText = (selector, value) => {
-    const el = document.querySelector(selector);
-    if (el) el.textContent = value;
-  };
 
   setText(".hello", t.hello);
   setText(".role", t.role);
   setText(".tag", t.tag);
   setText(".welcome", t.welcome);
   setText(".about h2", t.about);
+  setText(".about p", t.aboutDesc);
   setText(".sec h2", t.education);
+  setText(".edu h3", t.degree);
+  setText(".edu .dept", t.dept);
+  setText(".note", t.eduNote);
   setText(".mid h2", t.interests);
   setText(".projects h2", t.projects);
+  setText(".project-intro", t.projectIntro);
   setText(".connect h2", t.contact);
   setText(".thanks", t.thanks);
 
@@ -524,19 +550,17 @@ function changeLanguage(lang) {
   } catch (e) {}
 }
 
-languageSelect.addEventListener("change", function() {
+languageSelect.addEventListener("change", function () {
   changeLanguage(this.value);
 });
 
 let savedLanguage = "en";
-
 try {
   savedLanguage = localStorage.getItem("preferredLanguage") || "en";
 } catch (e) {}
 
 languageSelect.value = savedLanguage;
 changeLanguage(savedLanguage);
-setText(".mid h2", t.interests);
 </script>
 
 </body>
