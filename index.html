@@ -462,157 +462,663 @@ nav ul.open{display:flex}
     </footer>
 
 <script>
-const translations = {
-    en: {
-      nav: ["Home", "About", "Education", "Projects", "Contact"],
-      hello: "Hello, I'm",
-      role: "Student & Future Entrepreneur",
-      tag: "Learning Today, Building Tomorrow.",
-      welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.",
-      about: "About Me",
-      aboutDesc: "I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.",
-      education: "Education",
-      degree: "Diploma in Engineering",
-      dept: "Telecommunication",
-      institutionLabel: "Institution",
-      institutionVal: "Tangail Polytechnic Institute",
-      countryLabel: "Country",
-      countryVal: "Bangladesh",
-      eduNote: "I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.",
-      interests: "My Interests",
-      projects: "My Projects",
-      projectIntro: "Explore my work, creativity and digital journey.",
-      contact: "Let's Connect!",
-      thanks: "Thank you for visiting my personal website.",aboutP2: "I believe in continuous learning, personal growth, and building a better future through knowledge, creativity, and hard work.",
-    aboutP3: "My goal is to develop practical skills, explore new opportunities, and become a successful entrepreneur.",
-    myGoalsTitle: "My Goals",
-    quoteText: "Dream Big, Work Hard, Stay Focused.",
-    quoteAuthor: "— Shihab Ahmed",
-    projectCard1Title: "Shihab Ahmed Personal Website",
-    projectCard1Desc: "My official personal website showcasing my background, education, interests and goals.",
-    projectCard2Title: "Upcoming Project",
-    projectCard2Desc: "I am continuously learning and working on new technology and creative projects.",
-    projectCard3Title: "Future Creations",
-    projectCard3Desc: "More projects and digital creations will be showcased here.",
-    comingSoon: "Coming Soon",
-    contactDesc: "Feel free to connect with me for professional discussions, creative collaborations, or just to say hello.",
-    footerCopy: "2026 Shihab Ahmed. All rights reserved."
-    },
-    bn: {
-      nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
-      hello: "হ্যালো, আমি",
-      role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
-      tag: "আজ শিখছি, আগামী গড়ছি।",
-      welcome: "আমার ব্যক্তিগত ওয়েবসাইটে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং সৃজনশীল পরিকল্পনা সম্পর্কে জানতে পারবেন।",
-      about: "আমার সম্পর্কে",
-      aboutDesc: "আমি শিহাব আহমেদ, বাংলাদেশের একজন শিক্ষার্থী; প্রযুক্তি, উদ্যোক্তা এবং ডিজিটাল সৃজনশীলতায় আমার আগ্রহ রয়েছে।",
-      education: "শিক্ষাজীবন",
-      degree: "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং",
-      dept: "টেলিকমিউনিকেশন",
-      institutionLabel: "প্রতিষ্ঠান",
-      institutionVal: "টাঙ্গাইল পলিটেকনিক ইনস্টিটিউট",
-      countryLabel: "দেশ",
-      countryVal: "বাংলাদেশ",
-      eduNote: "ভবিষ্যতের জন্য কারিগরি জ্ঞান, ব্যবহারিক দক্ষতা এবং সৃজনশীল চিন্তাভাবনা বাড়াতে শেখার পাশাপাশি আমি আমার শিক্ষাজীবন চালিয়ে যাচ্ছি।",
-      interests: "আমার আগ্রহ",
-      projects: "আমার প্রজেক্টসমূহ",
-      projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
-      contact: "যোগাযোগ করুন",
-      thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।",
-aboutP2: "আমি বিশ্বাস করি জ্ঞান, সৃজনশীলতা ও কঠোর পরিশ্রমের মাধ্যমে নিরন্তর শেখা, নিজেকে বিকশিত করা এবং একটি সুন্দর ভবিষ্যৎ গড়ে তোলা সম্ভব।",
-    aboutP3: "আমার লক্ষ্য হলো বাস্তবমুখী দক্ষতা অর্জন করা, নতুন সুযোগ খুঁজে বের করা এবং একজন সফল উদ্যোক্তা হয়ে ওঠা।",
-    myGoalsTitle: "আমার লক্ষ্যসমূহ",
-    quoteText: "বড় স্বপ্ন দেখো, কঠোর পরিশ্রম করো, মনোযোগী থাকো।",
-    quoteAuthor: "— শিহাব আহমেদ",
-    projectCard1Title: "শিহাব আহমেদ পার্সোনাল ওয়েবসাইট",
-    projectCard1Desc: "আমার পরিচিতি, শিক্ষা, আগ্রহ ও লক্ষ্য তুলে ধরা অফিশিয়াল ব্যক্তিগত ওয়েবসাইট।",
-    projectCard2Title: "আসন্ন প্রজেক্ট",
-    projectCard2Desc: "আমি নিয়মিত নতুন প্রযুক্তি ও সৃজনশীল প্রজেক্ট নিয়ে শিখছি এবং কাজ করছি।",
-    projectCard3Title: "ভবিষ্যতের সৃষ্টি",
-    projectCard3Desc: "ভবিষ্যতের প্রজেক্ট এবং ডিজিটাল কাজগুলো এখানে যুক্ত করা হবে।",
-    comingSoon: "শীঘ্রই আসছে",
-    contactDesc: "পেশাদার আলোচনা, সৃজনশীল যৌথ কাজ বা শুভেচ্ছা বিনিময়ের জন্য নির্দ্বিধায় যোগাযোগ করুন।",
-    footerCopy: "২০২৬ শিহাব আহমেদ। সর্বস্বত্ব সংরক্ষিত।"
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shihab Ahmed — Student & Future Entrepreneur</title>
+  <style>
+    :root {
+      --navy: #0b162c;
+      --gold: #f5b700;
+      --bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card-bg: #f8fafc;
+      --border: #e2e8f0;
     }
-  };
 
-  const languageSelect = document.getElementById("languageSelect");
-
-  const setText = (selector, value) => {
-    const el = document.querySelector(selector);
-    if (el && value !== undefined) {
-      el.textContent = value;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  };
 
-  function changeLanguage(lang) {
-    const t = translations[lang];
-    if (!t) return;
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-    document.documentElement.lang = lang;
+    /* Header & Nav */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-    document.querySelectorAll("nav a").forEach((a, i) => {
-      if (t.nav[i]) a.textContent = t.nav[i];
-    });
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-    setText(".hello", t.hello);
-    setText(".role", t.role);
-    setText(".tag", t.tag);
-    setText(".welcome", t.welcome);
-    setText(".about h2", t.about);
-    setText(".about p", t.aboutDesc);
-    setText(".sec h2", t.education);
-    setText(".edu h3", t.degree);
-    setText(".edu .dept", t.dept);
-    setText(".institution-label", t.institutionLabel);
-setText(".about p:nth-of-type(2)", t.aboutP2);
-setText(".about p:nth-of-type(3)", t.aboutP3);
-setText(".sec.two h2", t.myGoalsTitle);
-setText("blockquote.quote p", t.quoteText);
-setText("blockquote.quote cite", t.quoteAuthor);
-setText(".projects-grid .project-card:nth-child(1) .project-content h3", t.projectCard1Title);
-setText(".projects-grid .project-card:nth-child(1) .project-content p", t.projectCard1Desc);
-setText(".projects-grid .project-card:nth-child(2) .project-content h3", t.projectCard2Title);
-setText(".projects-grid .project-card:nth-child(2) .project-content p", t.projectCard2Desc);
-setText(".projects-grid .project-card:nth-child(3) .project-content h3", t.projectCard3Title);
-setText(".projects-grid .project-card:nth-child(3) .project-content p", t.projectCard3Desc);
-document.querySelectorAll(".coming-label").forEach((el) => {
-  if (t.comingSoon) el.textContent = t.comingSoon;
-});
-setText(".connect p", t.contactDesc);
-setText("footer .copy", t.footerCopy);
+    .logo {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
 
-    setText(".institution-val", t.institutionVal);
-    setText(".country-label", t.countryLabel);
-    setText(".country-val", t.countryVal);
-    setText(".note", t.eduNote);
-    setText(".mid h2", t.interests);
-    setText(".projects h2", t.projects);
-    setText(".project-intro", t.projectIntro);
-    setText(".connect h2", t.contact);
-    setText(".thanks", t.thanks);
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
 
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Language Switcher */
+    #languageSelect {
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 25px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+
+    #languageSelect option {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .hero {
+      max-width: 100%;
+      background: var(--navy);
+      color: #fff;
+      padding: 64px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hello {
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .role {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .welcome {
+      max-width: 600px;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn.fill {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn.line {
+      border: 1px solid var(--gold);
+      color: #fff;
+    }
+
+    .photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 3px solid var(--gold);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-preview {
+      background: var(--navy);
+      color: #fff;
+      padding: 20px;
+      min-height: 150px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .project-content {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .project-tags span {
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .project-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-buttons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: 25px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .project-buttons a:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .project-buttons a:last-child {
+      background: var(--navy);
+      color: #fff;
+      border: 1px solid var(--gold);
+    }
+
+    .coming-label {
+      display: inline-block;
+      color: #996600;
+      background: #fff4bd;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Tablet */
+    @media (max-width: 850px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .welcome, .btns {
+        margin-inline: auto;
+      }
+
+      .photo {
+        margin: 0 auto;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 520px) {
+      .burger {
+        display: inline-block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 12px;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .project-preview {
+        min-height: 145px;
+      }
+
+      .project-content {
+        padding: 15px;
+      }
+
+      .project-buttons a {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#home" aria-label="SHA home">⚡ SHA</a>
+      <button class="burger" type="button" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+      <nav id="nav">
+        <ul>
+          <li><a class="on" href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <select id="languageSelect" aria-label="Choose language">
+        <option value="en">EN</option>
+        <option value="bn">বাংলা</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <p class="hello">Hello, I'm</p>
+        <h1>Shihab <span>Ahmed</span></h1>
+        <p class="role">Student &amp; Future Entrepreneur</p>
+        <p class="tag">Learning Today, Building Tomorrow.</p>
+        <p class="welcome">Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.</p>
+        <div class="btns">
+          <a class="btn fill" href="#about">About Me →</a>
+          <a class="btn line" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="photo" role="img" aria-label="Shihab Ahmed"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="about-desc">I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.</p>
+    <p>I believe in continuous learning, personal growth, and building a better future through knowledge, creativity, and hard work.</p>
+    <p>My goal is to develop practical skills, explore new opportunities, and become a successful entrepreneur.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>Diploma in Engineering</h3>
+      <p class="dept">Telecommunication</p>
+      <p><span class="institution-label">Institution:</span> <span class="institution-val">Tangail Polytechnic Institute</span></p>
+      <p><span class="country-label">Country:</span> <span class="country-val">Bangladesh</span></p>
+    </div>
+    <p class="note">I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.</p>
+  </section>
+
+  <section id="interests">
+    <h2>My Interests</h2>
+    <p>Technology, Entrepreneurship, Digital Creation &amp; Self Development.</p>
+    <blockquote class="quote">
+      <p>Dream Big, Work Hard, Stay Focused.</p>
+      <cite>— Shihab Ahmed</cite>
+    </blockquote>
+  </section>
+
+  <section id="goals">
+    <h2>My Goals</h2>
+    <ul>
+      <li>Complete my education successfully.</li>
+      <li>Develop technical and digital skills.</li>
+      <li>Gain practical knowledge and experience.</li>
+      <li>Explore entrepreneurship and business opportunities.</li>
+      <li>Build something meaningful for the future.</li>
+      <li>Become a responsible and successful entrepreneur.</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <p class="project-intro">Explore my work, creativity and digital journey.</p>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-preview">
+          <h3>Shihab Ahmed</h3>
+          <p>Personal Portfolio Website</p>
+        </div>
+        <div class="project-content">
+          <div>
+            <h3>Shihab Ahmed Personal Website</h3>
+            <p>My official personal website showcasing my background, education, interests and goals.</p>
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div class="project-buttons">
+            <a href="https://tyujjhreetg-lang.github.io/Shihab-Ahmed/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a href="https://github.com/tyujjhreetg-lang" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-preview">
+          <h3>Future Project</h3>
+          <p>New ideas are coming</p>
+        </div>
+        <div class="project-content">
+          <div>
+            <h3>Upcoming Project</h3>
+            <p>I am continuously learning and working on new technology and creative projects.</p>
+          </div>
+          <div>
+            <span class="coming-label">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-preview">
+          <h3>Creative Work</h3>
+          <p>Building something meaningful</p>
+        </div>
+        <div class="project-content">
+          <div>
+            <h3>Future Creations</h3>
+            <p>More projects and digital creations will be showcased here.</p>
+          </div>
+          <div>
+            <span class="coming-label">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's Connect</h2>
+    <p>Feel free to connect with me for professional discussions, creative collaborations, or future opportunities.</p>
+    <p>Email: <a href="mailto:shihabtyujhr@gmail.com">shihabtyujhr@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p class="thanks">Thank you for visiting my personal website.</p>
+    <p class="copy">© 2026 Shihab Ahmed. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav: ["Home", "About", "Education", "Projects", "Contact"],
+        hello: "Hello, I'm",
+        role: "Student & Future Entrepreneur",
+        tag: "Learning Today, Building Tomorrow.",
+        welcome: "Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.",
+        about: "About Me",
+        aboutDesc: "I am Shihab Ahmed, a student from Bangladesh with an interest in technology, entrepreneurship, and digital creativity.",
+        aboutP2: "I believe in continuous learning, personal growth, and building a better future through knowledge, creativity, and hard work.",
+        aboutP3: "My goal is to develop practical skills, explore new opportunities, and become a successful entrepreneur.",
+        education: "Education",
+        degree: "Diploma in Engineering",
+        dept: "Telecommunication",
+        institutionLabel: "Institution:",
+        institutionVal: "Tangail Polytechnic Institute",
+        countryLabel: "Country:",
+        countryVal: "Bangladesh",
+        eduNote: "I am continuing my educational journey while developing technical knowledge, practical skills, and creative thinking for the future.",
+        interests: "My Interests",
+        quoteText: "Dream Big, Work Hard, Stay Focused.",
+        quoteAuthor: "— Shihab Ahmed",
+        myGoalsTitle: "My Goals",
+        projects: "My Projects",
+        projectIntro: "Explore my work, creativity and digital journey.",
+        projectCard1Title: "Shihab Ahmed Personal Website",
+        projectCard1Desc: "My official personal website showcasing my background, education, interests and goals.",
+        projectCard2Title: "Upcoming Project",
+        projectCard2Desc: "I am continuously learning and working on new technology and creative projects.",
+        projectCard3Title: "Future Creations",
+        projectCard3Desc: "More projects and digital creations will be showcased here.",
+        comingSoon: "Coming Soon",
+        contact: "Let's Connect",
+        contactDesc: "Feel free to connect with me for professional discussions, creative collaborations, or future opportunities.",
+        thanks: "Thank you for visiting my personal website.",
+        footerCopy: "© 2026 Shihab Ahmed. All rights reserved."
+      },
+      bn: {
+        nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
+        hello: "হ্যালো, আমি",
+        role: "শিক্ষার্থী ও ভবিষ্যৎ উদ্যোক্তা",
+        tag: "আজ শিখছি, আগামী গড়ছি।",
+        welcome: "আমার ব্যক্তিগত ওয়েবসাইটে আপনাকে স্বাগতম। এখানে আমার পরিচয়, শিক্ষাজীবন, আগ্রহ, লক্ষ্য এবং সৃজনশীল পথচলা সম্পর্কে জানতে পারবেন।",
+        about: "আমার সম্পর্কে",
+        aboutDesc: "আমি শিহাব আহমেদ, বাংলাদেশের একজন শিক্ষার্থী; প্রযুক্তি, উদ্যোক্তা এবং ডিজিটাল সৃজনশীলতায় আমার আগ্রহ রয়েছে।",
+        aboutP2: "আমি বিশ্বাস করি জ্ঞান, সৃজনশীলতা ও কঠোর পরিশ্রমের মাধ্যমে নিজেকে বিকশিত করা এবং একটি সুন্দর ভবিষ্যৎ গড়ে তোলা সম্ভব।",
+        aboutP3: "আমার লক্ষ্য হলো ব্যবহারিক দক্ষতা অর্জন করা, নতুন সুযোগ খুঁজে বের করা এবং একজন সফল উদ্যোক্তা হয়ে ওঠা।",
+        education: "শিক্ষাজীবন",
+        degree: "ডিপ্লোমা ইন ইঞ্জিনিয়ারিং",
+        dept: "টেলিকমিউনিকেশন",
+        institutionLabel: "প্রতিষ্ঠান:",
+        institutionVal: "টাঙ্গাইল পলিটেকনিক ইনস্টিটিউট",
+        countryLabel: "দেশ:",
+        countryVal: "বাংলাদেশ",
+        eduNote: "ভবিষ্যতের জন্য কারিগরি জ্ঞান, ব্যবহারিক দক্ষতা এবং সৃজনশীল চিন্তাভাবনা বাড়িয়ে নেওয়ার পাশাপাশি আমি আমার শিক্ষাজীবন এগিয়ে নিয়ে যাচ্ছি।",
+        interests: "আমার আগ্রহসমূহ",
+        quoteText: "বড় স্বপ্ন দেখো, কঠোর পরিশ্রম করো, মনোযোগী থাকো।",
+        quoteAuthor: "— শিহাব আহমেদ",
+        myGoalsTitle: "আমার লক্ষ্যসমূহ",
+        projects: "আমার প্রজেক্টসমূহ",
+        projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
+        projectCard1Title: "শিহাব আহমেদ পার্সোনাল ওয়েবসাইট",
+        projectCard1Desc: "আমার পরিচিতি, শিক্ষা, আগ্রহ ও লক্ষ্য তুলে ধরার অফিসিয়াল ব্যক্তিগত ওয়েবসাইট।",
+        projectCard2Title: "আসন্ন প্রজেক্ট",
+        projectCard2Desc: "আমি নিয়মিত নতুন প্রযুক্তি ও সৃজনশীল প্রজেক্ট নিয়ে শিখছি এবং কাজ করছি।",
+        projectCard3Title: "ভবিষ্যতের সৃষ্টি",
+        projectCard3Desc: "ভবিষ্যতের প্রজেক্ট এবং ডিজিটাল কাজগুলো এখানে যুক্ত করা হবে।",
+        comingSoon: "শীঘ্রই আসছে",
+        contact: "যোগাযোগ করুন",
+        contactDesc: "পেশাগত আলোচনা, সৃজনশীল যৌথ কাজ বা ভবিষ্যৎ সুযোগের জন্য নির্দ্বিধায় যোগাযোগ করুন।",
+        thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।",
+        footerCopy: "© ২০২৬ শিহাব আহমেদ। সর্বস্বত্ব সংরক্ষিত।"
+      }
+    };
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    const setText = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el && value !== undefined) {
+        el.textContent = value;
+      }
+    };
+
+    function changeLanguage(lang) {
+      const t = translations[lang];
+      if (!t) return;
+
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("nav a").forEach((a, i) => {
+        if (t.nav[i]) a.textContent = t.nav[i];
+      });
+
+      setText(".hello", t.hello);
+      setText(".role", t.role);
+      setText(".tag", t.tag);
+      setText(".welcome", t.welcome);
+      setText("#about h2", t.about);
+      setText("#about .about-desc", t.aboutDesc);
+      setText("#about p:nth-of-type(2)", t.aboutP2);
+      setText("#about p:nth-of-type(3)", t.aboutP3);
+
+      setText("#education h2", t.education);
+      setText(".edu h3", t.degree);
+      setText(".edu .dept", t.dept);
+      setText(".institution-label", t.institutionLabel);
+      setText(".institution-val", t.institutionVal);
+      setText(".country-label", t.countryLabel);
+      setText(".country-val", t.countryVal);
+      setText("#education .note", t.eduNote);
+
+      setText("#interests h2", t.interests);
+      setText("blockquote.quote p", t.quoteText);
+      setText("blockquote.quote cite", t.quoteAuthor);
+
+      setText("#goals h2", t.myGoalsTitle);
+
+      setText("#projects h2", t.projects);
+      setText(".project-intro", t.projectIntro);
+      setText(".projects-grid .project-card:nth-child(1) .project-content h3", t.projectCard1Title);
+      setText(".projects-grid .project-card:nth-child(1) .project-content p", t.projectCard1Desc);
+      setText(".projects-grid .project-card:nth-child(2) .project-content h3", t.projectCard2Title);
+      setText(".projects-grid .project-card:nth-child(2) .project-content p", t.projectCard2Desc);
+      setText(".projects-grid .project-card:nth-child(3) .project-content h3", t.projectCard3Title);
+      setText(".projects-grid .project-card:nth-child(3) .project-content p", t.projectCard3Desc);
+
+      document.querySelectorAll(".coming-label").forEach((el) => {
+        if (t.comingSoon) el.textContent = t.comingSoon;
+      });
+
+      setText("#contact h2", t.contact);
+      setText("#contact p:first-of-type", t.contactDesc);
+      setText("footer .thanks", t.thanks);
+      setText("footer .copy", t.footerCopy);
+
+      try {
+        localStorage.setItem("preferredLanguage", lang);
+      } catch (e) {}
+    }
+
+    let savedLanguage = "en";
     try {
-      localStorage.setItem("preferredLanguage", lang);
+      savedLanguage = localStorage.getItem("preferredLanguage") || "en";
     } catch (e) {}
-  }
 
-  let savedLanguage = "en";
-  try {
-    savedLanguage = localStorage.getItem("preferredLanguage") || "en";
-  } catch (e) {}
+    if (languageSelect) {
+      languageSelect.value = savedLanguage;
+      languageSelect.addEventListener("change", function () {
+        changeLanguage(this.value);
+      });
+    }
 
-  if (languageSelect) {
-    languageSelect.value = savedLanguage;
-    languageSelect.addEventListener("change", function () {
-      changeLanguage(this.value);
-    });
-  }
-
-  changeLanguage(savedLanguage);
-
-
+    changeLanguage(savedLanguage);
+  </script>
+</body>
+</html>
 </body>
 </html>
 
