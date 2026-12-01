@@ -483,7 +483,20 @@ const translations = {
       projects: "My Projects",
       projectIntro: "Explore my work, creativity and digital journey.",
       contact: "Let's Connect!",
-      thanks: "Thank you for visiting my personal website."
+      thanks: "Thank you for visiting my personal website.",aboutP2: "I believe in continuous learning, personal growth, and building a better future through knowledge, creativity, and hard work.",
+    aboutP3: "My goal is to develop practical skills, explore new opportunities, and become a successful entrepreneur.",
+    myGoalsTitle: "My Goals",
+    quoteText: "Dream Big, Work Hard, Stay Focused.",
+    quoteAuthor: "— Shihab Ahmed",
+    projectCard1Title: "Shihab Ahmed Personal Website",
+    projectCard1Desc: "My official personal website showcasing my background, education, interests and goals.",
+    projectCard2Title: "Upcoming Project",
+    projectCard2Desc: "I am continuously learning and working on new technology and creative projects.",
+    projectCard3Title: "Future Creations",
+    projectCard3Desc: "More projects and digital creations will be showcased here.",
+    comingSoon: "Coming Soon",
+    contactDesc: "Feel free to connect with me for professional discussions, creative collaborations, or just to say hello.",
+    footerCopy: "2026 Shihab Ahmed. All rights reserved."
     },
     bn: {
       nav: ["হোম", "আমার সম্পর্কে", "শিক্ষাজীবন", "প্রজেক্টসমূহ", "যোগাযোগ"],
@@ -505,7 +518,22 @@ const translations = {
       projects: "আমার প্রজেক্টসমূহ",
       projectIntro: "আমার কাজ, সৃজনশীলতা এবং ডিজিটাল যাত্রা ঘুরে দেখুন।",
       contact: "যোগাযোগ করুন",
-      thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।"
+      thanks: "আমার ব্যক্তিগত ওয়েবসাইট ভিজিট করার জন্য ধন্যবাদ।",
+aboutP2: "আমি বিশ্বাস করি জ্ঞান, সৃজনশীলতা ও কঠোর পরিশ্রমের মাধ্যমে নিরন্তর শেখা, নিজেকে বিকশিত করা এবং একটি সুন্দর ভবিষ্যৎ গড়ে তোলা সম্ভব।",
+    aboutP3: "আমার লক্ষ্য হলো বাস্তবমুখী দক্ষতা অর্জন করা, নতুন সুযোগ খুঁজে বের করা এবং একজন সফল উদ্যোক্তা হয়ে ওঠা।",
+    myGoalsTitle: "আমার লক্ষ্যসমূহ",
+    quoteText: "বড় স্বপ্ন দেখো, কঠোর পরিশ্রম করো, মনোযোগী থাকো।",
+    quoteAuthor: "— শিহাব আহমেদ",
+    projectCard1Title: "শিহাব আহমেদ পার্সোনাল ওয়েবসাইট",
+    projectCard1Desc: "আমার পরিচিতি, শিক্ষা, আগ্রহ ও লক্ষ্য তুলে ধরা অফিশিয়াল ব্যক্তিগত ওয়েবসাইট।",
+    projectCard2Title: "আসন্ন প্রজেক্ট",
+    projectCard2Desc: "আমি নিয়মিত নতুন প্রযুক্তি ও সৃজনশীল প্রজেক্ট নিয়ে শিখছি এবং কাজ করছি।",
+    projectCard3Title: "ভবিষ্যতের সৃষ্টি",
+    projectCard3Desc: "ভবিষ্যতের প্রজেক্ট এবং ডিজিটাল কাজগুলো এখানে যুক্ত করা হবে।",
+    comingSoon: "শীঘ্রই আসছে",
+    contactDesc: "পেশাদার আলোচনা, সৃজনশীল যৌথ কাজ বা শুভেচ্ছা বিনিময়ের জন্য নির্দ্বিধায় যোগাযোগ করুন।",
+    footerCopy: "২০২৬ শিহাব আহমেদ। সর্বস্বত্ব সংরক্ষিত।"
+
     }
   };
 
@@ -538,6 +566,23 @@ const translations = {
     setText(".edu h3", t.degree);
     setText(".edu .dept", t.dept);
     setText(".institution-label", t.institutionLabel);
+setText(".about p:nth-of-type(2)", t.aboutP2);
+setText(".about p:nth-of-type(3)", t.aboutP3);
+setText(".sec.two h2", t.myGoalsTitle);
+setText("blockquote.quote p", t.quoteText);
+setText("blockquote.quote cite", t.quoteAuthor);
+setText(".projects-grid .project-card:nth-child(1) .project-content h3", t.projectCard1Title);
+setText(".projects-grid .project-card:nth-child(1) .project-content p", t.projectCard1Desc);
+setText(".projects-grid .project-card:nth-child(2) .project-content h3", t.projectCard2Title);
+setText(".projects-grid .project-card:nth-child(2) .project-content p", t.projectCard2Desc);
+setText(".projects-grid .project-card:nth-child(3) .project-content h3", t.projectCard3Title);
+setText(".projects-grid .project-card:nth-child(3) .project-content p", t.projectCard3Desc);
+document.querySelectorAll(".coming-label").forEach((el) => {
+  if (t.comingSoon) el.textContent = t.comingSoon;
+});
+setText(".connect p", t.contactDesc);
+setText("footer .copy", t.footerCopy);
+
     setText(".institution-val", t.institutionVal);
     setText(".country-label", t.countryLabel);
     setText(".country-val", t.countryVal);
