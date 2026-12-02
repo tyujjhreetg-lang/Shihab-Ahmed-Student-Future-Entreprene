@@ -109,6 +109,15 @@ mask-image: linear-gradient(
 .social a:hover{transform:scale(1.12)}
 .yt{background:#d80000}.fb{background:#0a66ff}.gh{background:#fff;color:#111!important}.li{background:#0a78c2}.ml{background:#1c2c4d}
     .wa{background:#25D366}
+    .ig{background:linear-gradient(45deg,#f9a03f,#e1306c 50%,#833ab4)}.tg{background:#229ed9}
+    .social{flex-wrap:nowrap;flex-shrink:0;gap:14px}
+    .social a{flex:0 0 42px}
+    @media(max-width:900px){
+      .social{width:100%;padding-right:0;gap:clamp(5px,2vw,14px)}
+      .social a{flex:0 1 42px;width:auto;height:auto;min-width:0;aspect-ratio:1/1}
+      .social a svg{width:55%;height:55%}
+      .social a{font-size:clamp(14px,4.5vw,22px)}
+    }
 
 footer{background:#081020;color:#fff;font-size:17px}
 footer div{max-width:1240px;margin:auto;padding:22px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -403,6 +412,40 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 .lang-tg .lt-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/2);border-radius:999px;background:linear-gradient(135deg,#3fa9ff,#2f86f6);box-shadow:0 4px 14px rgba(58,160,255,.45);transition:transform .35s cubic-bezier(.4,.1,.2,1)}
 .lang-tg[data-l="bn"] .lt-thumb{transform:translateX(100%)}
 @media(prefers-reduced-motion:reduce){.lang-tg .lt-thumb{transition:none}}
+
+/* ===== MODAL BASE (shared) ===== */
+.calc-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,9,20,.78);backdrop-filter:blur(4px)}
+.calc-modal.open{display:flex}
+.calc{width:100%;max-width:340px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.calc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calc-top h3{font-size:17px;color:var(--gold)}
+.calc-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s}
+.calc-x:hover{background:rgba(255,255,255,.1)}
+.calc-hint{margin:12px 0 0;text-align:center;font-size:12px;color:#9aa7bd}
+
+/* ===== dB / dBm CONVERTER PROJECT ===== */
+.calc.cv{max-width:390px;max-height:92vh;overflow-y:auto}
+.cv h4{margin:14px 0 8px;font:700 13px "Open Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--gold)}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv-f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9aa7bd}
+.cv-f input{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#070d1a;color:#fff;font:600 16px "Open Sans",system-ui,sans-serif;outline:none;transition:border-color .2s}
+.cv-f input:focus{border-color:var(--gold)}
+.cv-clear{display:block;margin:16px auto 0;padding:9px 22px;border-radius:25px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 13px "Open Sans",system-ui,sans-serif;cursor:pointer;transition:.2s}
+.cv-clear:hover{background:rgba(246,197,90,.14)}
+
+/* ===== QR CODE GENERATOR PROJECT ===== */
+.calc.qr{max-width:390px;max-height:92vh;overflow-y:auto}
+.qr .cv-f+.cv-f{margin-top:10px}
+.cv-f textarea,.cv-f select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#070d1a;color:#fff;font:600 15px "Open Sans",system-ui,sans-serif;outline:none;transition:border-color .2s}
+.cv-f textarea{resize:vertical;min-height:76px}
+.cv-f select{height:44px;padding:0 10px}
+.cv-f textarea:focus,.cv-f select:focus{border-color:var(--gold)}
+.qr-box{margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px}
+.qr-box canvas{width:min(100%,260px);height:auto;aspect-ratio:1/1;border-radius:10px;background:#fff;image-rendering:pixelated}
+.qr-msg{margin:0;text-align:center;font-size:14px;color:#9aa7bd}
+.qr-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.qr-actions .cv-clear{margin:12px 0 0}
+.qr-actions .cv-clear:disabled{opacity:.4;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -489,27 +532,41 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
     <div class="project-card">
       <div class="project-preview">
-        <span>💻</span>
-        <h3>Future Project</h3>
-        <p>New ideas are coming</p>
+        <span>📱</span>
+        <h3>QR Code Generator</h3>
+        <p>Turn any link into a QR code</p>
       </div>
       <div class="project-content">
-        <h3>Upcoming Project</h3>
-        <p>I am continuously learning and working on new technology and creative projects.</p>
-        <span class="coming-label">Coming Soon</span>
+        <h3>QR Code Generator</h3>
+        <p>Type any text or link and get a scannable QR code instantly. Download it as an image.</p>
+        <div class="project-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <div class="project-buttons">
+          <a href="#qr-generator" id="open-qr" role="button">↗ Open QR Generator</a>
+        </div>
       </div>
     </div>
 
     <div class="project-card">
       <div class="project-preview">
-        <span>🚀</span>
-        <h3>Creative Work</h3>
-        <p>Building something meaningful</p>
+        <span>📡</span>
+        <h3>Telecom Tool</h3>
+        <p>Signal power made easy</p>
       </div>
       <div class="project-content">
-        <h3>Future Creations</h3>
-        <p>More projects and digital creations will be showcased here.</p>
-        <span class="coming-label">Coming Soon</span>
+        <h3>dB / dBm Converter</h3>
+        <p>Convert dBm, mW, W, dB and signal ratios instantly. Useful for telecommunication students.</p>
+        <div class="project-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <div class="project-buttons">
+          <a href="#converter" id="open-cv" role="button">↗ Open Converter</a>
+        </div>
       </div>
     </div>
 
@@ -529,6 +586,12 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
   <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
     <path d="M12.04 2c-5.52 0-10 4.48-10 10 0 1.77.46 3.5 1.34 5.02L2 22l5.14-1.35A9.96 9.96 0 0 0 12.04 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm5.82 14.22c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
   </svg>
+</a>
+<a class="ig" href="https://www.instagram.com/nobitasecretdrop0519" target="_blank" rel="noopener" aria-label="Instagram">
+  <svg viewBox="0 0 24 24" width="24" height="24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg>
+</a>
+<a class="tg" href="https://t.me/+8801334758069" target="_blank" rel="noopener" aria-label="Telegram">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
 </a>
   
 
@@ -612,6 +675,31 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     "Building something meaningful": "অর্থবহ কিছু গড়ছি",
     "Future Creations": "ভবিষ্যৎ সৃষ্টি",
     "More projects and digital creations will be showcased here.": "আরও প্রজেক্ট ও ডিজিটাল সৃষ্টি এখানে দেখানো হবে।",
+    "QR Code Generator": "QR কোড জেনারেটর",
+    "Turn any link into a QR code": "যেকোনো লিংককে QR কোডে বদলান",
+    "Type any text or link and get a scannable QR code instantly. Download it as an image.": "যেকোনো লেখা বা লিংক লিখুন, সাথে সাথে স্ক্যান করার মতো QR কোড পেয়ে যাবেন। ছবি হিসেবে ডাউনলোডও করা যায়।",
+    "↗ Open QR Generator": "↗ QR জেনারেটর খুলুন",
+    "Text or link": "লেখা বা লিংক",
+    "Error correction": "ত্রুটি সংশোধন",
+    "Low (7%)": "কম (৭%)",
+    "Medium (15%)": "মাঝারি (১৫%)",
+    "Quartile (25%)": "বেশি (২৫%)",
+    "High (30%)": "সর্বোচ্চ (৩০%)",
+    "Type something to create a QR code.": "QR কোড বানাতে কিছু লিখুন।",
+    "Text is too long for a QR code.": "QR কোডের জন্য লেখাটা অনেক বড়।",
+    "Download PNG": "PNG ডাউনলোড",
+    "The QR code updates as you type.": "লেখার সাথে সাথে QR কোড বদলাবে।",
+    "Telecom Tool": "টেলিকম টুল",
+    "Signal power made easy": "সিগন্যাল পাওয়ার সহজে",
+    "dB / dBm Converter": "dB / dBm কনভার্টার",
+    "Convert dBm, mW, W, dB and signal ratios instantly. Useful for telecommunication students.": "dBm, mW, W, dB ও সিগন্যাল রেশিও মুহূর্তে কনভার্ট করুন। টেলিকমিউনিকেশন শিক্ষার্থীদের জন্য উপযোগী।",
+    "↗ Open Converter": "↗ কনভার্টার খুলুন",
+    "Power": "পাওয়ার",
+    "Gain / Loss": "গেইন / লস",
+    "Power ratio (×)": "পাওয়ার রেশিও (×)",
+    "Voltage ratio (×)": "ভোল্টেজ রেশিও (×)",
+    "Type in any box and the others update automatically.": "যেকোনো বক্সে লিখুন, বাকিগুলো নিজে থেকেই আপডেট হবে।",
+    "Clear": "মুছুন",
     "Let’s Connect": "যোগাযোগ করুন",
     "Feel free to connect with me for professional discussions, creative collaboration, or future opportunities.": "পেশাদার আলোচনা, সৃজনশীল সহযোগিতা অথবা ভবিষ্যৎ সুযোগের জন্য নির্ভয়ে আমার সাথে যোগাযোগ করুন।",
     "Thank you for visiting my personal website.": "আমার ব্যক্তিগত ওয়েবসাইটে আসার জন্য ধন্যবাদ।",
@@ -676,6 +764,205 @@ document.querySelectorAll('.about,.sec .edu,.sec>h2,.note,.chip,.quote,.goals,.v
 function sync(){var v=sel.value==='bn'?'bn':'en';g.setAttribute('data-l',v);[].forEach.call(g.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false')})}
 g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.value=b.getAttribute('data-v');sel.dispatchEvent(new Event('change'));sync()});
 sel.addEventListener('change',sync);sync();})();
+</script>
+<div class="calc-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+  <div class="calc qr">
+    <div class="calc-top"><h3 id="qr-title">QR Code Generator</h3><button class="calc-x" id="qr-close" type="button" aria-label="Close">×</button></div>
+    <label class="cv-f"><span>Text or link</span><textarea id="qr-text" rows="3" maxlength="900" autocomplete="off" spellcheck="false" placeholder="https://example.com"></textarea></label>
+    <label class="cv-f"><span>Error correction</span><select id="qr-ecc"><option value="0">Low (7%)</option><option value="1" selected>Medium (15%)</option><option value="2">Quartile (25%)</option><option value="3">High (30%)</option></select></label>
+    <div class="qr-box">
+      <canvas id="qr-canvas" width="260" height="260" aria-label="QR code" hidden></canvas>
+      <p class="qr-msg" id="qr-empty">Type something to create a QR code.</p>
+      <p class="qr-msg" id="qr-long" hidden>Text is too long for a QR code.</p>
+    </div>
+    <div class="qr-actions"><button class="cv-clear" id="qr-dl" type="button" disabled>Download PNG</button><button class="cv-clear" id="qr-clear" type="button">Clear</button></div>
+    <p class="calc-hint">The QR code updates as you type.</p>
+  </div>
+</div>
+<script>
+/* Minimal QR Code encoder (byte mode, versions 1-40, ECC L/M/Q/H). Returns a 2D array of booleans, or null if too long. */
+var QRGen=(function(){
+  var ECC=[
+    [-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
+    [-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+    [-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]];
+  var BLK=[
+    [-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
+    [-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
+    [-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
+    [-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]];
+  var FMT=[1,0,3,2];
+  function utf8(s){return Array.prototype.slice.call(unescape(encodeURIComponent(s))).map(function(c){return c.charCodeAt(0)})}
+  function bit(x,i){return((x>>>i)&1)!==0}
+  function rawModules(v){var r=(16*v+128)*v+64;if(v>=2){var n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r}
+  function dataWords(v,e){return Math.floor(rawModules(v)/8)-ECC[e][v]*BLK[e][v]}
+  function mul(x,y){var z=0;for(var i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z}
+  function rsDiv(deg){var r=[],i,j;for(i=0;i<deg-1;i++)r.push(0);r.push(1);var root=1;
+    for(i=0;i<deg;i++){for(j=0;j<r.length;j++){r[j]=mul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=mul(root,2)}return r}
+  function rsRem(data,div){var r=div.map(function(){return 0});
+    data.forEach(function(b){var f=b^r.shift();r.push(0);div.forEach(function(c,i){r[i]^=mul(c,f)})});return r}
+  function interleave(data,v,e){
+    var nb=BLK[e][v],bl=ECC[e][v],raw=Math.floor(rawModules(v)/8),nShort=nb-raw%nb,sLen=Math.floor(raw/nb),blocks=[],div=rsDiv(bl),i,k=0;
+    for(i=0;i<nb;i++){var d=data.slice(k,k+sLen-bl+(i<nShort?0:1));k+=d.length;var ec=rsRem(d,div);if(i<nShort)d.push(0);blocks.push(d.concat(ec))}
+    var res=[];for(i=0;i<blocks[0].length;i++)blocks.forEach(function(b,j){if(i!==sLen-bl||j>=nShort)res.push(b[i])});return res}
+  function alignPos(v){if(v===1)return[];var n=Math.floor(v/7)+2,size=v*4+17,step=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2,r=[];
+    for(var p=size-7;r.length<n-1;p-=step)r.unshift(p);r.unshift(6);return r}
+  function penalty(m){
+    var n=m.length,p=0,x,y,i,run,dark=0;
+    function line(get){var runC=get(0),len=1,hist="";
+      for(var k=1;k<=n;k++){var c=k<n?get(k):!runC;if(c===runC)len++;else{if(len>=5)p+=3+len-5;runC=c;len=1}}
+      for(var k2=0;k2<n;k2++)hist+=get(k2)?"1":"0";
+      var idx=-1;while((idx=hist.indexOf("10111010000",idx+1))>=0)p+=40;
+      idx=-1;while((idx=hist.indexOf("00001011101",idx+1))>=0)p+=40}
+    for(y=0;y<n;y++)line(function(k){return m[y][k]});
+    for(x=0;x<n;x++)line(function(k){return m[k][x]});
+    for(y=0;y<n-1;y++)for(x=0;x<n-1;x++){var c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+    for(y=0;y<n;y++)for(x=0;x<n;x++)if(m[y][x])dark++;
+    var tot=n*n,k3=Math.ceil(Math.abs(dark*20-tot*10)/tot)-1;p+=Math.max(0,k3)*10;return p}
+  function make(text,e){
+    var data=utf8(text),v,cap,used;
+    for(v=1;;v++){cap=dataWords(v,e)*8;used=4+(v<10?8:16)+data.length*8;if(used<=cap)break;if(v>=40)return null}
+    var bits=[];function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+    put(4,4);put(data.length,v<10?8:16);data.forEach(function(b){put(b,8)});
+    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(var pad=0xEC;bits.length<cap;pad^=0xEC^0x11)put(pad,8);
+    var cw=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b)}
+    var all=interleave(cw,v,e),size=v*4+17,m=[],fn=[],x,y;
+    for(y=0;y<size;y++){m.push([]);fn.push([]);for(x=0;x<size;x++){m[y].push(false);fn[y].push(false)}}
+    function set(x,y,d){m[y][x]=d;fn[y][x]=true}
+    for(i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx+dx,yy=cy+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4)}}
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    var ap=alignPos(v),na=ap.length;
+    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    function fmtBits(mask){var d=(FMT[e]<<3)|mask,r=d,k;for(k=0;k<10;k++)r=(r<<1)^((r>>>9)*0x537);var b=((d<<10)|r)^0x5412;
+      for(k=0;k<=5;k++)set(8,k,bit(b,k));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));
+      for(k=9;k<15;k++)set(14-k,8,bit(b,k));
+      for(k=0;k<8;k++)set(size-1-k,8,bit(b,k));
+      for(k=8;k<15;k++)set(8,size-15+k,bit(b,k));set(8,size-8,true)}
+    fmtBits(0);
+    if(v>=7){var r=v,k;for(k=0;k<12;k++)r=(r<<1)^((r>>>11)*0x1F25);var vb=(v<<12)|r;
+      for(k=0;k<18;k++){var c=bit(vb,k),a=size-11+k%3,bb=Math.floor(k/3);set(a,bb,c);set(bb,a,c)}}
+    var idx=0;
+    for(var right=size-1;right>=1;right-=2){if(right===6)right=5;
+      for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){var xx=right-j,up=((right+1)&2)===0,yy=up?size-1-vert:vert;
+        if(!fn[yy][xx]&&idx<all.length*8){m[yy][xx]=bit(all[idx>>>3],7-(idx&7));idx++}}}
+    function inv(mask,x,y){switch(mask){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;
+      case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0}}
+    function applyMask(mask){for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!fn[y][x]&&inv(mask,x,y))m[y][x]=!m[y][x]}
+    var best=0,bestP=Infinity;
+    for(var mk=0;mk<8;mk++){applyMask(mk);fmtBits(mk);var pp=penalty(m);if(pp<bestP){bestP=pp;best=mk}applyMask(mk)}
+    applyMask(best);fmtBits(best);return m}
+  return make;
+})();
+
+/* QR Code Generator project */
+(function(){
+  var modal=document.getElementById('qr-modal'),openBtn=document.getElementById('open-qr'),closeBtn=document.getElementById('qr-close');
+  if(!modal||!openBtn)return;
+  var txt=document.getElementById('qr-text'),ecc=document.getElementById('qr-ecc'),cv=document.getElementById('qr-canvas'),
+      empty=document.getElementById('qr-empty'),long_=document.getElementById('qr-long'),dl=document.getElementById('qr-dl'),clr=document.getElementById('qr-clear'),lastFocus=null,cur=null;
+  function paint(c,m,px){var n=m.length,q=4,t=n+q*2,sc=Math.max(1,Math.floor(px/t));c.width=c.height=t*sc;var g=c.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])g.fillRect((x+q)*sc,(y+q)*sc,sc,sc)}
+  function update(){
+    var v=txt.value;cur=null;
+    if(!v){cv.hidden=true;empty.hidden=false;long_.hidden=true;dl.disabled=true;return}
+    var m=QRGen(v,parseInt(ecc.value,10));
+    if(!m){cv.hidden=true;empty.hidden=true;long_.hidden=false;dl.disabled=true;return}
+    cur=m;paint(cv,m,520);cv.hidden=false;empty.hidden=true;long_.hidden=true;dl.disabled=false}
+  function download(){if(!cur)return;var c=document.createElement('canvas');paint(c,cur,1200);
+    var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-code.png';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';txt.focus()}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  txt.addEventListener('input',update);ecc.addEventListener('change',update);
+  clr.addEventListener('click',function(){txt.value='';update();txt.focus()});
+  dl.addEventListener('click',download);
+  update();
+})();
+</script>
+<div class="calc-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+  <div class="calc cv">
+    <div class="calc-top"><h3 id="cv-title">dB / dBm Converter</h3><button class="calc-x" id="cv-close" type="button" aria-label="Close">×</button></div>
+    <h4>Power</h4>
+    <div class="cv-grid">
+      <label class="cv-f"><span>dBm</span><input data-g="p" data-u="dbm" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      <label class="cv-f"><span>mW</span><input data-g="p" data-u="mw" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+      <label class="cv-f"><span>W</span><input data-g="p" data-u="w" inputmode="decimal" autocomplete="off" placeholder="0.001"></label>
+      <label class="cv-f"><span>dBW</span><input data-g="p" data-u="dbw" inputmode="decimal" autocomplete="off" placeholder="-30"></label>
+    </div>
+    <h4>Gain / Loss</h4>
+    <div class="cv-grid">
+      <label class="cv-f"><span>dB</span><input data-g="g" data-u="db" inputmode="decimal" autocomplete="off" placeholder="3"></label>
+      <label class="cv-f"><span>Power ratio (×)</span><input data-g="g" data-u="pr" inputmode="decimal" autocomplete="off" placeholder="2"></label>
+      <label class="cv-f"><span>Voltage ratio (×)</span><input data-g="g" data-u="vr" inputmode="decimal" autocomplete="off" placeholder="1.41"></label>
+    </div>
+    <p class="calc-hint">Type in any box and the others update automatically.</p>
+    <button class="cv-clear" id="cv-clear" type="button">Clear</button>
+  </div>
+</div>
+<script>
+/* dB / dBm converter: linked fields, each group converts through a base unit */
+(function(){
+  var modal=document.getElementById('cv-modal'),openBtn=document.getElementById('open-cv'),closeBtn=document.getElementById('cv-close'),clearBtn=document.getElementById('cv-clear');
+  if(!modal||!openBtn)return;
+  var L=function(v){return v>0?Math.log10(v):NaN};
+  var G={
+    p:{dbm:{t:function(v){return v},f:function(v){return v}},
+       mw:{t:function(v){return 10*L(v)},f:function(v){return Math.pow(10,v/10)}},
+       w:{t:function(v){return 10*L(v*1000)},f:function(v){return Math.pow(10,v/10)/1000}},
+       dbw:{t:function(v){return v+30},f:function(v){return v-30}}},
+    g:{db:{t:function(v){return v},f:function(v){return v}},
+       pr:{t:function(v){return 10*L(v)},f:function(v){return Math.pow(10,v/10)}},
+       vr:{t:function(v){return 20*L(v)},f:function(v){return Math.pow(10,v/20)}}}
+  };
+  var inputs=[].slice.call(modal.querySelectorAll('input[data-g]')),lastFocus=null;
+  function fmt(x){if(!isFinite(x))return '';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e9||a<1e-6)return x.toExponential(4).replace(/\.?0+e/,'e');return String(parseFloat(x.toPrecision(7)))}
+  function update(src){
+    var g=src.getAttribute('data-g'),u=src.getAttribute('data-u'),raw=src.value.replace(',','.').trim(),v=parseFloat(raw),base=isNaN(v)?NaN:G[g][u].t(v);
+    inputs.forEach(function(el){
+      if(el===src||el.getAttribute('data-g')!==g)return;
+      el.value=isNaN(base)?'':fmt(G[g][el.getAttribute('data-u')].f(base));
+    });
+  }
+  inputs.forEach(function(el){el.addEventListener('input',function(){update(el)})});
+  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';closeBtn.focus()}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  clearBtn.addEventListener('click',function(){inputs.forEach(function(el){el.value=''});inputs[0].focus()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+})();
+</script>
+
+<style>
+/* Contact icon click / call animation */
+.social a{position:relative}
+.social a::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.social a.ring{animation:sc-ring .6s ease}
+.social a.ring::after{animation:sc-wave .7s ease-out}
+.social a.wa:hover svg,.social a.tg:hover svg{animation:sc-shake .5s ease infinite}
+@keyframes sc-ring{0%{transform:scale(1)}20%{transform:scale(.85) rotate(-12deg)}40%{transform:scale(1.2) rotate(12deg)}60%{transform:scale(1.1) rotate(-8deg)}80%{transform:scale(1.05) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sc-wave{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes sc-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.social a.ring,.social a.ring::after,.social a:hover svg{animation:none!important}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('.social a').forEach(function(a){
+    a.addEventListener('click',function(){
+      a.classList.remove('ring');void a.offsetWidth;a.classList.add('ring');
+      setTimeout(function(){a.classList.remove('ring')},800);
+    });
+  });
+})();
 </script>
 </body>
 </html>
