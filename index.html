@@ -985,4 +985,98 @@ var QRGen=(function(){
       idx=-1;while((idx=hist.indexOf("00001011101",idx+1))>=0)p+=40}
     for(y=0;y<n;y++)line(function(k){return m[y][k]});
     for(x=0;x<n;x++)line(function(k){return m[k][x]});
-    for(y=0;y<n
+    for(y=0;y<n-1;y++)for(x=0;x<n-1;x++){var c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+    for(y=0;y<n;y++)for(x=0;x<n;x++)if(m[y][x])dark++;
+    var tot=n*n,k3=Math.ceil(Math.abs(dark*20-tot*10)/tot)-1;p+=Math.max(0,k3)*10;return p}
+  function make(text,e){
+    var data=utf8(text),v,cap,used;
+    for(v=1;;v++){cap=dataWords(v,e)*8;used=4+(v<10?8:16)+data.length*8;if(used<=cap)break;if(v>=40)return null}
+    var bits=[];function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+    put(4,4);put(data.length,v<10?8:16);data.forEach(function(b){put(b,8)});
+    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(var pad=0xEC;bits.length<cap;pad^=0xEC^0x11)put(pad,8);
+    var cw=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b)}
+    var all=interleave(cw,v,e),size=v*4+17,m=[],fn=[],x,y;
+    for(y=0;y<size;y++){m.push([]);fn.push([]);for(x=0;x<size;x++){m[y].push(false);fn[y].push(false)}}
+    function set(x,y,d){m[y][x]=d;fn[y][x]=true}
+    for(i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+    function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx+dx,yy=cy+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4)}}
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    var ap=alignPos(v),na=ap.length;
+    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
+      for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    function fmtBits(mask){var d=(FMT[e]<<3)|mask,r=d,k;for(k=0;k<10;k++)r=(r<<1)^((r>>>9)*0x537);var b=((d<<10)|r)^0x5412;
+      for(k=0;k<=5;k++)set(8,k,bit(b,k));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));
+      for(k=9;k<15;k++)set(14-k,8,bit(b,k));
+      for(k=0;k<8;k++)set(size-1-k,8,bit(b,k));
+      for(k=8;k<15;k++)set(8,size-15+k,bit(b,k));set(8,size-8,true)}
+    fmtBits(0);
+    if(v>=7){var r=v,k;for(k=0;k<12;k++)r=(r<<1)^((r>>>11)*0x1F25);var vb=(v<<12)|r;
+      for(k=0;k<18;k++){var c=bit(vb,k),a=size-11+k%3,bb=Math.floor(k/3);set(a,bb,c);set(bb,a,c)}}
+    var idx=0;
+    for(var right=size-1;right>=1;right-=2){if(right===6)right=5;
+      for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){var xx=right-j,up=((right+1)&2)===0,yy=up?size-1-vert:vert;
+        if(!fn[yy][xx]&&idx<all.length*8){m[yy][xx]=bit(all[idx>>>3],7-(idx&7));idx++}}}
+    function inv(mask,x,y){switch(mask){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;
+      case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0}}
+    function applyMask(mask){for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!fn[y][x]&&inv(mask,x,y))m[y][x]=!m[y][x]}
+    var best=0,bestP=Infinity;
+    for(var mk=0;mk<8;mk++){applyMask(mk);fmtBits(mk);var pp=penalty(m);if(pp<bestP){bestP=pp;best=mk}applyMask(mk)}
+    applyMask(best);fmtBits(best);return m}
+  return make;
+})();
+
+/* QR Code Generator project */
+(function(){
+  var modal=document.getElementById('qr-modal'),openBtn=document.getElementById('open-qr'),closeBtn=document.getElementById('qr-close');
+  if(!modal||!openBtn)return;
+  var txt=document.getElementById('qr-text'),go=document.getElementById('qr-go'),cv=document.getElementById('qr-canvas'),
+      empty=document.getElementById('qr-empty'),long_=document.getElementById('qr-long'),dl=document.getElementById('qr-dl'),lastFocus=null,cur=null;
+  function paint(c,m,px){var n=m.length,q=4,t=n+q*2,sc=Math.max(1,Math.floor(px/t));c.width=c.height=t*sc;var g=c.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
+    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])g.fillRect((x+q)*sc,(y+q)*sc,sc,sc)}
+  function reset(){cur=null;cv.hidden=true;long_.hidden=true;empty.hidden=false;dl.disabled=true}
+  function create(){
+    var v=txt.value.trim();if(!v){txt.focus();return}
+    var m=QRGen(v,1);
+    if(!m){cur=null;cv.hidden=true;empty.hidden=true;long_.hidden=false;dl.disabled=true;return}
+    cur=m;paint(cv,m,520);cv.hidden=false;empty.hidden=true;long_.hidden=true;dl.disabled=false}
+  function download(){if(!cur)return;var c=document.createElement('canvas');paint(c,cur,1200);
+    var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-code.png';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';txt.focus()}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  txt.addEventListener('input',reset);
+  txt.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();create()}});
+  go.addEventListener('click',create);
+  dl.addEventListener('click',download);
+  reset();
+})();
+</script>
+<style>
+/* Contact icon click / call animation */
+.social a{position:relative}
+.social a::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
+.social a.ring{animation:sc-ring .6s ease}
+.social a.ring::after{animation:sc-wave .7s ease-out}
+.social a.wa:hover svg,.social a.tg:hover svg{animation:sc-shake .5s ease infinite}
+@keyframes sc-ring{0%{transform:scale(1)}20%{transform:scale(.85) rotate(-12deg)}40%{transform:scale(1.2) rotate(12deg)}60%{transform:scale(1.1) rotate(-8deg)}80%{transform:scale(1.05) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sc-wave{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes sc-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.social a.ring,.social a.ring::after,.social a:hover svg{animation:none!important}}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('.social a').forEach(function(a){
+    a.addEventListener('click',function(){
+      a.classList.remove('ring');void a.offsetWidth;a.classList.add('ring');
+      setTimeout(function(){a.classList.remove('ring')},800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
