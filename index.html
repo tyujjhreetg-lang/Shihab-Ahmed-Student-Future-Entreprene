@@ -395,6 +395,14 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),#ff9f43);z-index:60;pointer-events:none}
 @media(max-width:900px){nav a.on::after{left:0;right:auto;width:28px}.hero .in{padding:76px 22px 64px}.connect .t{border-right:0}}
 .project-buttons a{gap:8px}.project-buttons a svg{width:18px;height:18px;flex:none}
+
+/* sliding language toggle (EN | বাং) */
+.lang-tg{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)}
+.lang-tg button{position:relative;z-index:1;min-width:50px;padding:7px 14px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.72);font:700 13px/1 Inter,"Noto Sans Bengali",sans-serif;cursor:pointer;transition:color .25s}
+.lang-tg button[aria-pressed="true"],.lang-tg button:hover{color:#fff}
+.lang-tg .lt-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/2);border-radius:999px;background:linear-gradient(135deg,#3fa9ff,#2f86f6);box-shadow:0 4px 14px rgba(58,160,255,.45);transition:transform .35s cubic-bezier(.4,.1,.2,1)}
+.lang-tg[data-l="bn"] .lt-thumb{transform:translateX(100%)}
+@media(prefers-reduced-motion:reduce){.lang-tg .lt-thumb{transition:none}}
 </style>
 </head>
 <body>
@@ -405,7 +413,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 <nav><ul id="m">
 <li><a class="on" href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav>
-<div class="hd-right"><button class="theme-btn" id="theme" type="button" aria-label="Toggle light / dark mode" title="Light / Dark"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><label class="lang-sel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang" aria-label="Language"><option value="en">EN</option><option value="bn">বাংলা</option></select></label></div>
+<div class="hd-right"><button class="theme-btn" id="theme" type="button" aria-label="Toggle light / dark mode" title="Light / Dark"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><div class="lang-tg" role="group" aria-label="Language" data-l="en"><span class="lt-thumb" aria-hidden="true"></span><button type="button" data-v="en" aria-pressed="true" title="English">EN</button><button type="button" data-v="bn" aria-pressed="false" title="বাংলা">বাং</button></div><select id="lang" aria-label="Language" hidden><option value="en">EN</option><option value="bn">বাংলা</option></select></div>
 </div>
 </header>
 
@@ -663,6 +671,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(r){if(r.isInter
 document.querySelectorAll('.about,.sec .edu,.sec>h2,.note,.chip,.quote,.goals,.vision,.project-card,.connect').forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(e.classList.contains('chip')||e.classList.contains('project-card')?(i%4)*80:0)+'ms';io.observe(e)});
 })();
 </script>
+<script>
+(function(){var g=document.querySelector('.lang-tg'),sel=document.getElementById('lang');if(!g||!sel)return;
+function sync(){var v=sel.value==='bn'?'bn':'en';g.setAttribute('data-l',v);[].forEach.call(g.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false')})}
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.value=b.getAttribute('data-v');sel.dispatchEvent(new Event('change'));sync()});
+sel.addEventListener('change',sync);sync();})();
+</script>
 </body>
 </html>
-
