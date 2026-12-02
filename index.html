@@ -423,29 +423,74 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 .calc-x:hover{background:rgba(255,255,255,.1)}
 .calc-hint{margin:12px 0 0;text-align:center;font-size:12px;color:#9aa7bd}
 
-/* ===== dB / dBm CONVERTER PROJECT ===== */
-.calc.cv{max-width:390px;max-height:92vh;overflow-y:auto}
-.cv h4{margin:14px 0 8px;font:700 13px "Open Sans",system-ui,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--gold)}
-.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cv-f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#9aa7bd}
-.cv-f input{width:100%;height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#070d1a;color:#fff;font:600 16px "Open Sans",system-ui,sans-serif;outline:none;transition:border-color .2s}
-.cv-f input:focus{border-color:var(--gold)}
-.cv-clear{display:block;margin:16px auto 0;padding:9px 22px;border-radius:25px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 13px "Open Sans",system-ui,sans-serif;cursor:pointer;transition:.2s}
-.cv-clear:hover{background:rgba(246,197,90,.14)}
+/* ===== CALCULATOR PROJECT ===== */
+
+.calc.pro{max-width:360px;padding:16px 16px 14px;background:linear-gradient(165deg,#10203d,#0a1325 70%);border:1px solid rgba(246,197,90,.5);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);max-height:94vh;overflow-y:auto}
+.pc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pc-title{display:flex;align-items:center;gap:9px}
+.pc-title h3{font-size:16px;letter-spacing:.3px;color:#fff}
+.pc-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(246,197,90,.7)}
+.pc-tools{display:flex;gap:8px}
+.pc-ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:#cfd8ea;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.pc-ic:hover,.pc-ic[aria-expanded="true"]{border-color:var(--gold);color:var(--gold)}
+.pc-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc-seg{display:flex;align-items:center;gap:4px;padding:4px;margin-bottom:12px;background:rgba(255,255,255,.05);border-radius:12px}
+.pc-seg button{flex:1;height:32px;border:0;border-radius:9px;background:transparent;color:#9aa7bd;font:600 13px "Open Sans",system-ui,sans-serif;cursor:pointer;transition:.2s}
+.pc-seg button.on{background:var(--gold);color:var(--navy)}
+.pc-seg .pc-ang{flex:0 0 54px;background:rgba(246,197,90,.14);color:var(--gold);font-size:12px;letter-spacing:.5px}
+.pc-screen{padding:12px 16px;margin-bottom:12px;text-align:right;border-radius:16px;background:linear-gradient(180deg,#060c19,#0a1426);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 2px 12px rgba(0,0,0,.45);min-height:92px;display:flex;flex-direction:column;justify-content:flex-end}
+.pc-expr{min-height:22px;font:500 15px/1.4 "Open Sans",system-ui,sans-serif;color:#8d9bb5;white-space:nowrap;overflow-x:auto;scrollbar-width:none;direction:rtl}
+.pc-expr::-webkit-scrollbar,.pc-out::-webkit-scrollbar{display:none}
+.pc-expr span{direction:ltr;unicode-bidi:embed}
+.pc-out{font:700 36px/1.25 "Open Sans",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow-x:auto;scrollbar-width:none;transition:color .2s}
+.pc-out.live{color:#aab6cc}
+.pc-out.err{color:#ff8a8a}
+.pc-hist{margin-bottom:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.pc-hist-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font:700 12px "Open Sans",system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--gold)}
+.pc-hist-top button{border:0;background:transparent;color:#9aa7bd;font:600 12px "Open Sans",system-ui,sans-serif;cursor:pointer}
+.pc-hlist{max-height:130px;overflow-y:auto}
+.pc-hlist button{display:block;width:100%;padding:7px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.06);background:transparent;text-align:right;cursor:pointer;color:#fff;font:600 15px "Open Sans",system-ui,sans-serif}
+.pc-hlist button small{display:block;font:500 12px "Open Sans",system-ui,sans-serif;color:#8d9bb5}
+.pc-hlist button:hover{background:rgba(255,255,255,.05)}
+.pc-empty{margin:4px 0;text-align:center;font-size:13px;color:#8d9bb5}
+.pc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pc-keys button{height:52px;border:0;border-radius:14px;background:linear-gradient(180deg,#1a2a4a,#14223c);color:#fff;font:600 20px "Open Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .1s,filter .2s}
+.pc-keys button:hover{filter:brightness(1.2)}
+.pc-keys button:active{transform:translateY(1px) scale(.96)}
+.pc-keys button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pc-keys button.fn{background:linear-gradient(180deg,#26385c,#1d2d4b);color:var(--gold);font-size:17px}
+.pc-keys button.op{background:rgba(246,197,90,.16);color:var(--gold);font-size:22px}
+.pc-keys button.eq{background:linear-gradient(180deg,#ffd978,#f0b93e);color:var(--navy);font-size:24px}
+.pc-sci{margin-bottom:9px}
+.pc-sci button{height:42px;font-size:15px}
 
 /* ===== QR CODE GENERATOR PROJECT ===== */
-.calc.qr{max-width:390px;max-height:92vh;overflow-y:auto}
-.qr .cv-f+.cv-f{margin-top:10px}
-.cv-f textarea,.cv-f select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#070d1a;color:#fff;font:600 15px "Open Sans",system-ui,sans-serif;outline:none;transition:border-color .2s}
-.cv-f textarea{resize:vertical;min-height:76px}
-.cv-f select{height:44px;padding:0 10px}
-.cv-f textarea:focus,.cv-f select:focus{border-color:var(--gold)}
-.qr-box{margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px}
-.qr-box canvas{width:min(100%,260px);height:auto;aspect-ratio:1/1;border-radius:10px;background:#fff;image-rendering:pixelated}
-.qr-msg{margin:0;text-align:center;font-size:14px;color:#9aa7bd}
-.qr-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.qr-actions .cv-clear{margin:12px 0 0}
-.qr-actions .cv-clear:disabled{opacity:.4;cursor:not-allowed}
+.calc.qrp{position:relative;max-width:440px;padding:22px 20px 20px;background:linear-gradient(165deg,#10203d,#0a1325 70%);border:1px solid rgba(246,197,90,.5);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);max-height:94vh;overflow-y:auto}
+.qrp-x{position:absolute;top:14px;right:14px}
+.qrp-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:34px}
+.qrp-ico{flex:0 0 54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(246,197,90,.14);color:var(--gold)}
+.qrp-ico svg{width:28px;height:28px}
+.qrp svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qrp-head h3{margin:0 0 3px;font-size:19px;color:#fff;line-height:1.2}
+.qrp-head p{margin:0;font-size:13px;line-height:1.4;color:#9aa7bd}
+.qrp-lbl{display:block;margin-bottom:8px;font:700 12px "Open Sans",system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#9aa7bd}
+.qrp-row{display:flex;gap:10px;margin-bottom:16px}
+.qrp-row input{flex:1;min-width:0;height:50px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#060c19;color:#fff;font:600 16px "Open Sans",system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.qrp-row input::placeholder{color:#6f7d96;font-weight:500}
+.qrp-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,197,90,.18)}
+.qrp-go,.qrp-dl{border:0;border-radius:14px;background:linear-gradient(180deg,#ffd978,#f0b93e);color:var(--navy);font:700 16px "Open Sans",system-ui,sans-serif;cursor:pointer;transition:transform .1s,filter .2s,opacity .2s}
+.qrp-go{flex:0 0 auto;height:50px;padding:0 20px}
+.qrp-go:hover,.qrp-dl:hover:not(:disabled){filter:brightness(1.08)}
+.qrp-go:active,.qrp-dl:active:not(:disabled){transform:scale(.97)}
+.qrp-box{display:flex;align-items:center;justify-content:center;min-height:250px;margin-bottom:16px;padding:16px;border-radius:20px;background:#060c19;border:1.5px dashed rgba(255,255,255,.2)}
+.qrp-box canvas{width:min(100%,250px);height:auto;aspect-ratio:1/1;border-radius:12px;background:#fff;image-rendering:pixelated}
+.qrp-empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#6f7d96}
+.qrp-empty svg{width:54px;height:54px}
+.qrp-empty p,.qrp-msg{margin:0;font-size:14px;line-height:1.5;max-width:260px}
+.qrp-msg{color:#ff9a9a;text-align:center}
+.qrp-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px}
+.qrp-dl svg{width:20px;height:20px}
+.qrp-dl:disabled{opacity:.4;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -552,20 +597,20 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
     <div class="project-card">
       <div class="project-preview">
-        <span>📡</span>
-        <h3>Telecom Tool</h3>
-        <p>Signal power made easy</p>
+        <span>🧮</span>
+        <h3>Calculator</h3>
+        <p>Simple and fast calculations</p>
       </div>
       <div class="project-content">
-        <h3>dB / dBm Converter</h3>
-        <p>Convert dBm, mW, W, dB and signal ratios instantly. Useful for telecommunication students.</p>
+        <h3>Simple Calculator</h3>
+        <p>A professional calculator with basic and scientific modes, live results and history.</p>
         <div class="project-tags">
           <span>HTML</span>
           <span>CSS</span>
           <span>JavaScript</span>
         </div>
         <div class="project-buttons">
-          <a href="#converter" id="open-cv" role="button">↗ Open Converter</a>
+          <a href="#calculator" id="open-calc" role="button">↗ Open Calculator</a>
         </div>
       </div>
     </div>
@@ -675,30 +720,26 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     "Building something meaningful": "অর্থবহ কিছু গড়ছি",
     "Future Creations": "ভবিষ্যৎ সৃষ্টি",
     "More projects and digital creations will be showcased here.": "আরও প্রজেক্ট ও ডিজিটাল সৃষ্টি এখানে দেখানো হবে।",
+    "Calculator": "ক্যালকুলেটর",
+    "Simple and fast calculations": "সহজ ও দ্রুত হিসাব",
+    "Simple Calculator": "সিম্পল ক্যালকুলেটর",
+    "A professional calculator with basic and scientific modes, live results and history.": "বেসিক ও সায়েন্টিফিক মোড, লাইভ রেজাল্ট ও হিস্ট্রিসহ একটি প্রফেশনাল ক্যালকুলেটর।",
+    "↗ Open Calculator": "↗ ক্যালকুলেটর খুলুন",
+    "Keyboard supported": "কিবোর্ড দিয়েও চালানো যায়",
+    "Basic": "বেসিক",
+    "Scientific": "সায়েন্টিফিক",
+    "History": "হিস্ট্রি",
+    "No history yet": "এখনো কোনো হিস্ট্রি নেই",
     "QR Code Generator": "QR কোড জেনারেটর",
     "Turn any link into a QR code": "যেকোনো লিংককে QR কোডে বদলান",
     "Type any text or link and get a scannable QR code instantly. Download it as an image.": "যেকোনো লেখা বা লিংক লিখুন, সাথে সাথে স্ক্যান করার মতো QR কোড পেয়ে যাবেন। ছবি হিসেবে ডাউনলোডও করা যায়।",
     "↗ Open QR Generator": "↗ QR জেনারেটর খুলুন",
-    "Text or link": "লেখা বা লিংক",
-    "Error correction": "ত্রুটি সংশোধন",
-    "Low (7%)": "কম (৭%)",
-    "Medium (15%)": "মাঝারি (১৫%)",
-    "Quartile (25%)": "বেশি (২৫%)",
-    "High (30%)": "সর্বোচ্চ (৩০%)",
-    "Type something to create a QR code.": "QR কোড বানাতে কিছু লিখুন।",
+    "Type text or link and press Enter to generate": "লেখা বা লিংক লিখে Enter চাপুন",
+    "Text or URL": "লেখা বা URL",
+    "Generate": "তৈরি করুন",
+    "Your QR code will appear here after you press Generate or Enter": "তৈরি করুন বা Enter চাপার পর এখানে আপনার QR কোড দেখা যাবে",
+    "Download": "ডাউনলোড",
     "Text is too long for a QR code.": "QR কোডের জন্য লেখাটা অনেক বড়।",
-    "Download PNG": "PNG ডাউনলোড",
-    "The QR code updates as you type.": "লেখার সাথে সাথে QR কোড বদলাবে।",
-    "Telecom Tool": "টেলিকম টুল",
-    "Signal power made easy": "সিগন্যাল পাওয়ার সহজে",
-    "dB / dBm Converter": "dB / dBm কনভার্টার",
-    "Convert dBm, mW, W, dB and signal ratios instantly. Useful for telecommunication students.": "dBm, mW, W, dB ও সিগন্যাল রেশিও মুহূর্তে কনভার্ট করুন। টেলিকমিউনিকেশন শিক্ষার্থীদের জন্য উপযোগী।",
-    "↗ Open Converter": "↗ কনভার্টার খুলুন",
-    "Power": "পাওয়ার",
-    "Gain / Loss": "গেইন / লস",
-    "Power ratio (×)": "পাওয়ার রেশিও (×)",
-    "Voltage ratio (×)": "ভোল্টেজ রেশিও (×)",
-    "Type in any box and the others update automatically.": "যেকোনো বক্সে লিখুন, বাকিগুলো নিজে থেকেই আপডেট হবে।",
     "Clear": "মুছুন",
     "Let’s Connect": "যোগাযোগ করুন",
     "Feel free to connect with me for professional discussions, creative collaboration, or future opportunities.": "পেশাদার আলোচনা, সৃজনশীল সহযোগিতা অথবা ভবিষ্যৎ সুযোগের জন্য নির্ভয়ে আমার সাথে যোগাযোগ করুন।",
@@ -765,18 +806,145 @@ function sync(){var v=sel.value==='bn'?'bn':'en';g.setAttribute('data-l',v);[].f
 g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sel.value=b.getAttribute('data-v');sel.dispatchEvent(new Event('change'));sync()});
 sel.addEventListener('change',sync);sync();})();
 </script>
-<div class="calc-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
-  <div class="calc qr">
-    <div class="calc-top"><h3 id="qr-title">QR Code Generator</h3><button class="calc-x" id="qr-close" type="button" aria-label="Close">×</button></div>
-    <label class="cv-f"><span>Text or link</span><textarea id="qr-text" rows="3" maxlength="900" autocomplete="off" spellcheck="false" placeholder="https://example.com"></textarea></label>
-    <label class="cv-f"><span>Error correction</span><select id="qr-ecc"><option value="0">Low (7%)</option><option value="1" selected>Medium (15%)</option><option value="2">Quartile (25%)</option><option value="3">High (30%)</option></select></label>
-    <div class="qr-box">
-      <canvas id="qr-canvas" width="260" height="260" aria-label="QR code" hidden></canvas>
-      <p class="qr-msg" id="qr-empty">Type something to create a QR code.</p>
-      <p class="qr-msg" id="qr-long" hidden>Text is too long for a QR code.</p>
+<div class="calc-modal" id="calc-modal" role="dialog" aria-modal="true" aria-labelledby="calc-title">
+  <div class="calc pro">
+    <div class="pc-head">
+      <div class="pc-title"><span class="pc-dot"></span><h3 id="calc-title">Calculator</h3></div>
+      <div class="pc-tools">
+        <button class="pc-ic" id="calc-histbtn" type="button" aria-label="History" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8"/></svg></button>
+        <button class="calc-x" id="calc-close" type="button" aria-label="Close">×</button>
+      </div>
     </div>
-    <div class="qr-actions"><button class="cv-clear" id="qr-dl" type="button" disabled>Download PNG</button><button class="cv-clear" id="qr-clear" type="button">Clear</button></div>
-    <p class="calc-hint">The QR code updates as you type.</p>
+    <div class="pc-seg"><button type="button" class="on" data-mode="basic">Basic</button><button type="button" data-mode="sci">Scientific</button><button type="button" class="pc-ang" id="calc-ang" hidden>DEG</button></div>
+    <div class="pc-screen"><div class="pc-expr" id="calc-expr"></div><div class="pc-out" id="calc-out">0</div></div>
+    <div class="pc-hist" id="calc-hist" hidden><div class="pc-hist-top"><span>History</span><button type="button" id="calc-hclear">Clear</button></div><p class="pc-empty" id="calc-hempty">No history yet</p><div class="pc-hlist" id="calc-hlist"></div></div>
+    <div class="pc-keys pc-sci" id="calc-sci" hidden>
+      <button class="fn" data-k="sin(">sin</button><button class="fn" data-k="cos(">cos</button><button class="fn" data-k="tan(">tan</button><button class="fn" data-k="π">π</button>
+      <button class="fn" data-k="log(">log</button><button class="fn" data-k="ln(">ln</button><button class="fn" data-k="√(">√</button><button class="fn" data-k="e">e</button>
+      <button class="fn" data-k="sq">x²</button><button class="fn" data-k="^">xʸ</button><button class="fn" data-k="(">(</button><button class="fn" data-k=")">)</button>
+    </div>
+    <div class="pc-keys" id="calc-keys">
+      <button class="fn" data-k="C">C</button><button class="fn" data-k="par">( )</button><button class="fn" data-k="%">%</button><button class="op" data-k="÷">÷</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+      <button data-k="0">0</button><button data-k=".">.</button><button class="fn" data-k="⌫" aria-label="Backspace">⌫</button><button class="eq" data-k="=">=</button>
+    </div>
+    <p class="calc-hint">Keyboard supported</p>
+  </div>
+</div>
+<script>
+/* Calculator project: expression parser (no eval), basic + scientific, history */
+(function(){
+  var modal=document.getElementById('calc-modal'),openBtn=document.getElementById('open-calc'),closeBtn=document.getElementById('calc-close');
+  if(!modal||!openBtn)return;
+  var $=function(i){return document.getElementById(i)},exprEl=$('calc-expr'),outEl=$('calc-out'),keys=$('calc-keys'),sciEl=$('calc-sci'),
+      histEl=$('calc-hist'),histBtn=$('calc-histbtn'),hList=$('calc-hlist'),hEmpty=$('calc-hempty'),angBtn=$('calc-ang');
+  var expr='',done=false,ans='',deg=true,history=[],lastFocus=null,FUN=/(sin\(|cos\(|tan\(|log\(|ln\(|√\()$/;
+  function fmt(n){if(Math.abs(n)<1e-12)n=0;var r=parseFloat(n.toPrecision(12)),a=Math.abs(r);
+    if(a!==0&&(a>=1e15||a<1e-6)){var t=r.toExponential(6).replace(/\.?0+e/,'e').split('e');return t[0]+'×10^'+parseInt(t[1],10)}
+    return String(r).replace('-','−')}
+  function group(t){if(t.indexOf('^')>=0)return t;var p=t.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.join('.')}
+  function evaluate(src){
+    var s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/[+\-*\/^]+$/,''),i=0,open=0,k;
+    for(k=0;k<s.length;k++){if(s[k]==='(')open++;else if(s[k]===')')open--}
+    while(open-->0)s+=')';
+    if(!s)throw 0;
+    function fn(n,a){var x=(deg&&n.length===3)?a*Math.PI/180:a;
+      if(n==='sin')return Math.sin(x);if(n==='cos')return Math.cos(x);
+      if(n==='tan'){if(deg&&Math.abs(a%180)===90)throw 0;return Math.tan(x)}
+      if(n==='log')return Math.log10(a);return Math.log(a)}
+    function prim(){var c=s[i],m;
+      if(c==='('){i++;var v=expE();if(s[i]===')')i++;return v}
+      if(c==='π'){i++;return Math.PI}
+      if(c==='e'){i++;return Math.E}
+      if(c==='√'){i++;if(s[i]==='('){i++;var r=expE();if(s[i]===')')i++;return Math.sqrt(r)}return Math.sqrt(prim())}
+      m=/^(sin|cos|tan|log|ln)\(/.exec(s.slice(i));
+      if(m){i+=m[0].length;var a=expE();if(s[i]===')')i++;return fn(m[1],a)}
+      m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+      if(m){i+=m[0].length;return parseFloat(m[0])}
+      throw 0}
+    function post(){var v=prim(),p=false;while(s[i]==='%'){i++;v/=100;p=true}return{v:v,pct:p}}
+    function pow(){var b=post();if(s[i]==='^'){i++;return{v:Math.pow(b.v,unary().v),pct:false}}return b}
+    function unary(){if(s[i]==='-'){i++;return{v:-unary().v,pct:false}}if(s[i]==='+'){i++;return unary()}return pow()}
+    function term(){var f=unary(),v=f.v,p=f.pct,c,g;
+      while(i<s.length){c=s[i];
+        if(c==='*'||c==='/'){i++;g=unary();v=c==='*'?v*g.v:v/g.v;p=false}
+        else if(c==='('||c==='π'||c==='√'||/[a-z0-9.]/.test(c)){g=unary();v*=g.v;p=false}
+        else break}
+      return{v:v,pct:p}}
+    function expE(){var r=term().v,op,t;while(s[i]==='+'||s[i]==='-'){op=s[i++];t=term();var b=t.pct?r*t.v:t.v;r=op==='+'?r+b:r-b}return r}
+    var res=expE();if(i<s.length||!isFinite(res))throw 0;return res}
+  function open_(){var o=0;for(var k=0;k<expr.length;k++){if(expr[k]==='(')o++;else if(expr[k]===')')o--}return o}
+  function show(){
+    exprEl.innerHTML='';var sp=document.createElement('span');sp.textContent=done?expr+' =':expr;exprEl.appendChild(sp);exprEl.scrollLeft=0;
+    outEl.classList.remove('err');
+    if(done){outEl.classList.remove('live');outEl.textContent=group(ans);return}
+    if(!expr){outEl.classList.remove('live');outEl.textContent='0';return}
+    outEl.classList.add('live');
+    try{outEl.textContent=group(fmt(evaluate(expr)))}catch(e){outEl.textContent=/[0-9]$/.test(expr)&&!/[^0-9.]/.test(expr)?expr:'\u00A0'}}
+  function renderHist(){hList.innerHTML='';hEmpty.hidden=history.length>0;
+    history.slice().reverse().forEach(function(h){var b=document.createElement('button'),sm=document.createElement('small');
+      b.type='button';sm.textContent=h.e+' =';b.appendChild(sm);b.appendChild(document.createTextNode(group(h.r)));b.setAttribute('data-r',h.r);hList.appendChild(b)})}
+  function equals(){if(!expr)return;try{var r=fmt(evaluate(expr));ans=r;history.push({e:expr,r:r});if(history.length>20)history.shift();done=true;renderHist();show()}
+    catch(e){outEl.classList.remove('live');outEl.classList.add('err');outEl.textContent='Error'}}
+  function press(k){
+    var isDig=/^[0-9]$/.test(k),isFn=k.length>1&&k.charAt(k.length-1)==='(',isOp=function(c){return c!==''&&'+−×÷^'.indexOf(c)>=0};
+    if(done){if(isDig||k==='.'||k==='('||k==='par'||k==='π'||k==='e'||isFn)expr='';else if(k!=='C'&&k!=='=')expr=ans;done=false}
+    var last=expr.slice(-1);
+    if(k==='C'){expr='';done=false}
+    else if(k==='⌫'){var m=FUN.exec(expr);expr=m?expr.slice(0,-m[0].length):expr.slice(0,-1)}
+    else if(k==='='){equals();return}
+    else if(expr.length>=80){}
+    else if(isDig)expr+=k;
+    else if(k==='.'){var seg=/[0-9.]*$/.exec(expr)[0];if(seg.indexOf('.')<0)expr+=seg?'.':'0.'}
+    else if(k==='+'||k==='−'||k==='×'||k==='÷'||k==='^'){
+      if(!expr||last==='('){if(k==='−')expr+=k}
+      else if(isOp(last)){if(k==='−'&&last!=='−'&&last!=='+')expr+=k;else if(expr.length>1&&!(isOp(expr.slice(-2,-1))&&k!=='−'&&false)){expr=expr.slice(0,-1)+k}}
+      else expr+=k}
+    else if(k==='sq'){if(expr&&!isOp(last)&&last!=='(')expr+='^2'}
+    else if(k==='%'){if(/[0-9)πe%]$/.test(expr))expr+='%'}
+    else if(k==='par'){expr+=(open_()>0&&/[0-9)πe%]$/.test(expr))?')':'('}
+    else if(k===')'){if(open_()>0&&/[0-9)πe%]$/.test(expr))expr+=')'}
+    else expr+=k;
+    show()}
+  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';closeBtn.focus()}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
+  closeBtn.addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  modal.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(b&&(keys.contains(b)||sciEl.contains(b)))press(b.getAttribute('data-k'))});
+  [].forEach.call(modal.querySelectorAll('[data-mode]'),function(b){b.addEventListener('click',function(){var sci=b.getAttribute('data-mode')==='sci';
+    [].forEach.call(modal.querySelectorAll('[data-mode]'),function(x){x.classList.toggle('on',x===b)});sciEl.hidden=!sci;angBtn.hidden=!sci})});
+  angBtn.addEventListener('click',function(){deg=!deg;angBtn.textContent=deg?'DEG':'RAD';show()});
+  histBtn.addEventListener('click',function(){histEl.hidden=!histEl.hidden;histBtn.setAttribute('aria-expanded',String(!histEl.hidden))});
+  $('calc-hclear').addEventListener('click',function(){history=[];renderHist()});
+  hList.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;expr=b.getAttribute('data-r');done=false;show()});
+  document.addEventListener('keydown',function(e){
+    if(!modal.classList.contains('open'))return;
+    if(e.key==='Escape'){close();return}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key,map={'-':'−','*':'×','/':'÷','x':'×',',':'.','Enter':'=','Backspace':'⌫','Delete':'C','c':'C','C':'C','p':'π'};
+    if(/^[0-9.+^%()]$/.test(k)||map[k]){if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&(k==='Enter'))e.preventDefault();e.preventDefault();press(map[k]||k)}
+  });
+  show();renderHist();
+})();
+</script>
+<div class="calc-modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+  <div class="calc qrp">
+    <button class="calc-x qrp-x" id="qr-close" type="button" aria-label="Close">×</button>
+    <div class="qrp-head">
+      <div class="qrp-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg></div>
+      <div><h3 id="qr-title">QR Code Generator</h3><p>Type text or link and press Enter to generate</p></div>
+    </div>
+    <label class="qrp-lbl" for="qr-text">Text or URL</label>
+    <div class="qrp-row"><input id="qr-text" type="text" maxlength="900" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com"><button class="qrp-go" id="qr-go" type="button">Generate</button></div>
+    <div class="qrp-box">
+      <canvas id="qr-canvas" width="250" height="250" aria-label="QR code" hidden></canvas>
+      <div class="qrp-empty" id="qr-empty"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg><p>Your QR code will appear here after you press Generate or Enter</p></div>
+      <p class="qrp-msg" id="qr-long" hidden>Text is too long for a QR code.</p>
+    </div>
+    <button class="qrp-dl" id="qr-dl" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg><span>Download</span></button>
   </div>
 </div>
 <script>
@@ -817,152 +985,4 @@ var QRGen=(function(){
       idx=-1;while((idx=hist.indexOf("00001011101",idx+1))>=0)p+=40}
     for(y=0;y<n;y++)line(function(k){return m[y][k]});
     for(x=0;x<n;x++)line(function(k){return m[k][x]});
-    for(y=0;y<n-1;y++)for(x=0;x<n-1;x++){var c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
-    for(y=0;y<n;y++)for(x=0;x<n;x++)if(m[y][x])dark++;
-    var tot=n*n,k3=Math.ceil(Math.abs(dark*20-tot*10)/tot)-1;p+=Math.max(0,k3)*10;return p}
-  function make(text,e){
-    var data=utf8(text),v,cap,used;
-    for(v=1;;v++){cap=dataWords(v,e)*8;used=4+(v<10?8:16)+data.length*8;if(used<=cap)break;if(v>=40)return null}
-    var bits=[];function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
-    put(4,4);put(data.length,v<10?8:16);data.forEach(function(b){put(b,8)});
-    put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
-    for(var pad=0xEC;bits.length<cap;pad^=0xEC^0x11)put(pad,8);
-    var cw=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b)}
-    var all=interleave(cw,v,e),size=v*4+17,m=[],fn=[],x,y;
-    for(y=0;y<size;y++){m.push([]);fn.push([]);for(x=0;x<size;x++){m[y].push(false);fn[y].push(false)}}
-    function set(x,y,d){m[y][x]=d;fn[y][x]=true}
-    for(i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
-    function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy)),xx=cx+dx,yy=cy+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4)}}
-    finder(3,3);finder(size-4,3);finder(3,size-4);
-    var ap=alignPos(v),na=ap.length;
-    for(i=0;i<na;i++)for(j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;
-      for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
-    function fmtBits(mask){var d=(FMT[e]<<3)|mask,r=d,k;for(k=0;k<10;k++)r=(r<<1)^((r>>>9)*0x537);var b=((d<<10)|r)^0x5412;
-      for(k=0;k<=5;k++)set(8,k,bit(b,k));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));
-      for(k=9;k<15;k++)set(14-k,8,bit(b,k));
-      for(k=0;k<8;k++)set(size-1-k,8,bit(b,k));
-      for(k=8;k<15;k++)set(8,size-15+k,bit(b,k));set(8,size-8,true)}
-    fmtBits(0);
-    if(v>=7){var r=v,k;for(k=0;k<12;k++)r=(r<<1)^((r>>>11)*0x1F25);var vb=(v<<12)|r;
-      for(k=0;k<18;k++){var c=bit(vb,k),a=size-11+k%3,bb=Math.floor(k/3);set(a,bb,c);set(bb,a,c)}}
-    var idx=0;
-    for(var right=size-1;right>=1;right-=2){if(right===6)right=5;
-      for(var vert=0;vert<size;vert++)for(j=0;j<2;j++){var xx=right-j,up=((right+1)&2)===0,yy=up?size-1-vert:vert;
-        if(!fn[yy][xx]&&idx<all.length*8){m[yy][xx]=bit(all[idx>>>3],7-(idx&7));idx++}}}
-    function inv(mask,x,y){switch(mask){case 0:return(x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;case 3:return(x+y)%3===0;
-      case 4:return(Math.floor(x/3)+Math.floor(y/2))%2===0;case 5:return x*y%2+x*y%3===0;case 6:return(x*y%2+x*y%3)%2===0;default:return((x+y)%2+x*y%3)%2===0}}
-    function applyMask(mask){for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!fn[y][x]&&inv(mask,x,y))m[y][x]=!m[y][x]}
-    var best=0,bestP=Infinity;
-    for(var mk=0;mk<8;mk++){applyMask(mk);fmtBits(mk);var pp=penalty(m);if(pp<bestP){bestP=pp;best=mk}applyMask(mk)}
-    applyMask(best);fmtBits(best);return m}
-  return make;
-})();
-
-/* QR Code Generator project */
-(function(){
-  var modal=document.getElementById('qr-modal'),openBtn=document.getElementById('open-qr'),closeBtn=document.getElementById('qr-close');
-  if(!modal||!openBtn)return;
-  var txt=document.getElementById('qr-text'),ecc=document.getElementById('qr-ecc'),cv=document.getElementById('qr-canvas'),
-      empty=document.getElementById('qr-empty'),long_=document.getElementById('qr-long'),dl=document.getElementById('qr-dl'),clr=document.getElementById('qr-clear'),lastFocus=null,cur=null;
-  function paint(c,m,px){var n=m.length,q=4,t=n+q*2,sc=Math.max(1,Math.floor(px/t));c.width=c.height=t*sc;var g=c.getContext('2d');
-    g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
-    for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])g.fillRect((x+q)*sc,(y+q)*sc,sc,sc)}
-  function update(){
-    var v=txt.value;cur=null;
-    if(!v){cv.hidden=true;empty.hidden=false;long_.hidden=true;dl.disabled=true;return}
-    var m=QRGen(v,parseInt(ecc.value,10));
-    if(!m){cv.hidden=true;empty.hidden=true;long_.hidden=false;dl.disabled=true;return}
-    cur=m;paint(cv,m,520);cv.hidden=false;empty.hidden=true;long_.hidden=true;dl.disabled=false}
-  function download(){if(!cur)return;var c=document.createElement('canvas');paint(c,cur,1200);
-    var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='qr-code.png';document.body.appendChild(a);a.click();document.body.removeChild(a)}
-  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';txt.focus()}
-  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
-  closeBtn.addEventListener('click',close);
-  modal.addEventListener('click',function(e){if(e.target===modal)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
-  txt.addEventListener('input',update);ecc.addEventListener('change',update);
-  clr.addEventListener('click',function(){txt.value='';update();txt.focus()});
-  dl.addEventListener('click',download);
-  update();
-})();
-</script>
-<div class="calc-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-title">
-  <div class="calc cv">
-    <div class="calc-top"><h3 id="cv-title">dB / dBm Converter</h3><button class="calc-x" id="cv-close" type="button" aria-label="Close">×</button></div>
-    <h4>Power</h4>
-    <div class="cv-grid">
-      <label class="cv-f"><span>dBm</span><input data-g="p" data-u="dbm" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-      <label class="cv-f"><span>mW</span><input data-g="p" data-u="mw" inputmode="decimal" autocomplete="off" placeholder="1"></label>
-      <label class="cv-f"><span>W</span><input data-g="p" data-u="w" inputmode="decimal" autocomplete="off" placeholder="0.001"></label>
-      <label class="cv-f"><span>dBW</span><input data-g="p" data-u="dbw" inputmode="decimal" autocomplete="off" placeholder="-30"></label>
-    </div>
-    <h4>Gain / Loss</h4>
-    <div class="cv-grid">
-      <label class="cv-f"><span>dB</span><input data-g="g" data-u="db" inputmode="decimal" autocomplete="off" placeholder="3"></label>
-      <label class="cv-f"><span>Power ratio (×)</span><input data-g="g" data-u="pr" inputmode="decimal" autocomplete="off" placeholder="2"></label>
-      <label class="cv-f"><span>Voltage ratio (×)</span><input data-g="g" data-u="vr" inputmode="decimal" autocomplete="off" placeholder="1.41"></label>
-    </div>
-    <p class="calc-hint">Type in any box and the others update automatically.</p>
-    <button class="cv-clear" id="cv-clear" type="button">Clear</button>
-  </div>
-</div>
-<script>
-/* dB / dBm converter: linked fields, each group converts through a base unit */
-(function(){
-  var modal=document.getElementById('cv-modal'),openBtn=document.getElementById('open-cv'),closeBtn=document.getElementById('cv-close'),clearBtn=document.getElementById('cv-clear');
-  if(!modal||!openBtn)return;
-  var L=function(v){return v>0?Math.log10(v):NaN};
-  var G={
-    p:{dbm:{t:function(v){return v},f:function(v){return v}},
-       mw:{t:function(v){return 10*L(v)},f:function(v){return Math.pow(10,v/10)}},
-       w:{t:function(v){return 10*L(v*1000)},f:function(v){return Math.pow(10,v/10)/1000}},
-       dbw:{t:function(v){return v+30},f:function(v){return v-30}}},
-    g:{db:{t:function(v){return v},f:function(v){return v}},
-       pr:{t:function(v){return 10*L(v)},f:function(v){return Math.pow(10,v/10)}},
-       vr:{t:function(v){return 20*L(v)},f:function(v){return Math.pow(10,v/20)}}}
-  };
-  var inputs=[].slice.call(modal.querySelectorAll('input[data-g]')),lastFocus=null;
-  function fmt(x){if(!isFinite(x))return '';if(Math.abs(x)<1e-12)return '0';var a=Math.abs(x);if(a>=1e9||a<1e-6)return x.toExponential(4).replace(/\.?0+e/,'e');return String(parseFloat(x.toPrecision(7)))}
-  function update(src){
-    var g=src.getAttribute('data-g'),u=src.getAttribute('data-u'),raw=src.value.replace(',','.').trim(),v=parseFloat(raw),base=isNaN(v)?NaN:G[g][u].t(v);
-    inputs.forEach(function(el){
-      if(el===src||el.getAttribute('data-g')!==g)return;
-      el.value=isNaN(base)?'':fmt(G[g][el.getAttribute('data-u')].f(base));
-    });
-  }
-  inputs.forEach(function(el){el.addEventListener('input',function(){update(el)})});
-  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';closeBtn.focus()}
-  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
-  closeBtn.addEventListener('click',close);
-  modal.addEventListener('click',function(e){if(e.target===modal)close()});
-  clearBtn.addEventListener('click',function(){inputs.forEach(function(el){el.value=''});inputs[0].focus()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
-})();
-</script>
-
-<style>
-/* Contact icon click / call animation */
-.social a{position:relative}
-.social a::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0;pointer-events:none}
-.social a.ring{animation:sc-ring .6s ease}
-.social a.ring::after{animation:sc-wave .7s ease-out}
-.social a.wa:hover svg,.social a.tg:hover svg{animation:sc-shake .5s ease infinite}
-@keyframes sc-ring{0%{transform:scale(1)}20%{transform:scale(.85) rotate(-12deg)}40%{transform:scale(1.2) rotate(12deg)}60%{transform:scale(1.1) rotate(-8deg)}80%{transform:scale(1.05) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes sc-wave{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
-@keyframes sc-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
-@media(prefers-reduced-motion:reduce){.social a.ring,.social a.ring::after,.social a:hover svg{animation:none!important}}
-</style>
-<script>
-(function(){
-  document.querySelectorAll('.social a').forEach(function(a){
-    a.addEventListener('click',function(){
-      a.classList.remove('ring');void a.offsetWidth;a.classList.add('ring');
-      setTimeout(function(){a.classList.remove('ring')},800);
-    });
-  });
-})();
-</script>
-</body>
-</html>
+    for(y=0;y<n
