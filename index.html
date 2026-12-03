@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,7 +20,6 @@
 <style>
 :root{--navy:#0a1628;--navy2:#13213a;--gold:#f6c55a;--text:#16213a;--muted:#3a4561;--bg:#fff;--card:#f1f4f9;--line:#dfe4ec;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-<meta name="color-scheme" content="light">
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
@@ -201,6 +200,7 @@ nav ul.open{display:flex}
   border-bottom: 3px solid var(--gold);
 }
 
+.project-preview svg.pv-ic{width:48px;height:48px;padding:13px;box-sizing:border-box;margin-bottom:12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);fill:none;stroke:#e8edf5;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .project-preview span {
   font-size: 34px;
   margin-bottom: 8px;
@@ -556,7 +556,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
     <div class="project-card">
       <div class="project-preview">
-        <span>⚡</span>
+        <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
         <h3>Shihab Ahmed</h3>
         <p>Personal Portfolio Website</p>
       </div>
@@ -577,7 +577,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
     <div class="project-card">
       <div class="project-preview">
-        <span>📱</span>
+        <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h.01M17.5 21H21v-3.5"/></svg>
         <h3>QR Code Generator</h3>
         <p>Turn any link into a QR code</p>
       </div>
@@ -597,7 +597,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 
     <div class="project-card">
       <div class="project-preview">
-        <span>🧮</span>
+        <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="8" y="5" width="8" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>
         <h3>Calculator</h3>
         <p>Simple and fast calculations</p>
       </div>
