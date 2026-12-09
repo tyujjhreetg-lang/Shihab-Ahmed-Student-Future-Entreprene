@@ -1134,7 +1134,7 @@ var QRGen=(function(){
       <option value="UPC">UPC (11 or 12 digits)</option>
     </select>
     <div class="qrp-box barcode-preview">
-      <svg id="barcode-svg" role="img" aria-label="Generated barcode" hidden></svg>
+      <canvas id="barcode-svg" role="img" aria-label="Generated barcode" hidden></canvas>
       <div class="qrp-empty" id="barcode-empty">
         <svg viewBox="0 0 24 24"><path d="M3 4v16M5 4v16M8 4v16M11 4v16M13 4v16M17 4v16M19 4v16M21 4v16"/></svg>
         <p>Your barcode will appear here after you press Generate or Enter</p>
@@ -1168,7 +1168,6 @@ var QRGen=(function(){
 
   function clearPreview() {
     generated = false;
-    svg.innerHTML = '';
     svg.hidden = true;
     empty.hidden = false;
     error.hidden = true;
@@ -1191,15 +1190,12 @@ var QRGen=(function(){
     try {
       JsBarcode(svg, value, {
         format: format.value,
-        lineColor: '#111827',
+        lineColor: '#000000',
         background: '#ffffff',
         width: 2,
-        height: 82,
-        margin: 12,
-        displayValue: true,
-        font: 'Arial',
-        fontSize: 13,
-        textMargin: 4
+        height: 100,
+        margin: 14,
+        displayValue: false
       });
       svg.hidden = false;
       empty.hidden = true;
@@ -1213,25 +1209,18 @@ var QRGen=(function(){
   }
 
   function downloadPNG() {
-    if (!generated) {
+    var value = input.value.trim();
+    if (!generated || !value) {
       error.textContent = 'Generate a barcode before downloading.';
       error.hidden = false;
       return;
     }
-    var xml = new XMLSerializer().serializeToString(svg);
-    var svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-    var objectUrl = URL.createObjectURL(svgBlob);
-    var image = new Image();
-    image.onload = function () {
+    try {
       var canvas = document.createElement('canvas');
-      var scale = 3;
-      canvas.width = Math.ceil(image.width * scale);
-      canvas.height = Math.ceil(image.height * scale);
-      var context = canvas.getContext('2d');
-      context.fillStyle = '#ffffff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(objectUrl);
+      JsBarcode(canvas, value, {
+        format: format.value, lineColor: '#000000', background: '#ffffff',
+        width: 6, height: 300, margin: 40, displayValue: false
+      });
       canvas.toBlob(function (blob) {
         if (!blob) {
           error.textContent = 'Could not create the PNG file. Please try again.';
@@ -1247,13 +1236,10 @@ var QRGen=(function(){
         link.remove();
         setTimeout(function () { URL.revokeObjectURL(linkUrl); }, 1000);
       }, 'image/png');
-    };
-    image.onerror = function () {
-      URL.revokeObjectURL(objectUrl);
+    } catch (e) {
       error.textContent = 'Could not prepare the barcode image. Please generate it again.';
       error.hidden = false;
-    };
-    image.src = objectUrl;
+    }
   }
 
   function openModal() {
@@ -1311,6 +1297,8 @@ var QRGen=(function(){
 .barcode-format option { color:#111; background:#fff; }
 .barcode-preview { min-height:150px; display:flex; align-items:center; justify-content:center; overflow:auto; }
 #barcode-svg { display:block; max-width:100%; height:auto; background:#fff; border-radius:8px; }
+.barcode-preview { flex-direction:column; gap:10px; }
+.barcode-preview [hidden], #barcode-empty[hidden], #barcode-error[hidden] { display:none !important; }
 #barcode-svg[hidden] { display:none; }
 #barcode-error { color:#ffb4ab; text-align:center; font-size:12px; }
 .barcode-panel .qrp-dl:disabled { opacity:.45; cursor:not-allowed; }
