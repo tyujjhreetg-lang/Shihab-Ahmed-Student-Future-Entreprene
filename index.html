@@ -491,7 +491,6 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 .qrp-dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px}
 .qrp-dl svg{width:20px;height:20px}
 .qrp-dl:disabled{opacity:.4;cursor:not-allowed}
-#bc-canvas{aspect-ratio:auto!important;width:100%;max-width:360px;height:auto;image-rendering:auto}
 </style>
 </head>
 <body>
@@ -517,7 +516,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 <p class="welcome">Welcome to my personal website. This is my official online space where you can learn about my background, education, interests, goals, and creative journey.</p>
 <div class="btns">
 <a class="btn fill" href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-5 3.8-7.5 8.5-7.5s8.5 2.5 8.5 7.5z"/></svg>About Me <svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7-1.4-1.4 4.6-4.6H4v-2h12.2l-4.6-4.6z"/></svg></a>
-<a class="btn line" href="#contact"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 14V8l7 4z"/></svg>Watch Intro</a>
+<a class="btn line" href="#about"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 14V8l7 4z"/></svg>About Me</a>
 </div>
 </div>
 </section>
@@ -570,7 +569,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
           <span>JavaScript</span>
         </div>
         <div class="project-buttons">
-          <a href="https://tyujihreetg-lang.github.io/Shihab-Ahmed-/" target="_blank" rel="noopener noreferrer">↗ Live Demo</a>
+          <a href="https://tyujihreetg-lang.github.io/Shihab-Ahmed-Student-Future-Entreprene/" target="_blank" rel="noopener noreferrer">↗ Live Demo</a>
           <a href="https://github.com/tyujihreetg-lang" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.800 23.400c.6.1.8-.3.8-.6v-2c-3.300.7-4-1.600-4-1.600-.6-1.400-1.400-1.800-1.400-1.800-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.800 1.300 3.500 1 .1-.8.4-1.300.7-1.600-2.700-.3-5.500-1.300-5.500-5.900 0-1.300.5-2.400 1.200-3.200-.1-.3-.5-1.500.1-3.200 0 0 1-.3 3.300 1.200a11.500 11.500 0 0 1 6 0c2.300-1.500 3.300-1.200 3.300-1.200.7 1.700.2 2.900.1 3.200.8.800 1.200 1.900 1.200 3.200 0 4.600-2.800 5.600-5.500 5.900.4.400.8 1.100.8 2.200v3.300c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
         </div>
       </div>
@@ -591,27 +590,27 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
           <span>JavaScript</span>
         </div>
         <div class="project-buttons">
-          <a href="#qr-generator" id="open-qr" role="button">↗ Open QR Generator</a>
+          <a href="#qr-modal" id="open-qr" role="button">↗ Open QR Generator</a>
         </div>
       </div>
     </div>
 
     <div class="project-card">
       <div class="project-preview">
-        <svg class="pv-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg>
+        <svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M5 4v16M8 4v16M11 4v16M13 4v16M17 4v16M19 4v16M21 4v16"/></svg>
         <h3>Barcode Generator</h3>
-        <p>Create a barcode from any text</p>
+        <p>Create and download barcodes</p>
       </div>
       <div class="project-content">
         <h3>Barcode Generator</h3>
-        <p>Type any text or number and get a Code 128 barcode instantly. Download it as an image.</p>
+        <p>Turn text or numbers into a barcode, preview it instantly, and download it as a PNG image.</p>
         <div class="project-tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
+          <span>CODE128</span>
+          <span>EAN-13</span>
+          <span>UPC</span>
         </div>
         <div class="project-buttons">
-          <a href="#barcode" id="open-bc" role="button">↗ Open Barcode Generator</a>
+          <a href="#barcode-modal" id="open-barcode" role="button">↗ Open Barcode Generator</a>
         </div>
       </div>
     </div>
@@ -631,7 +630,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
           <span>JavaScript</span>
         </div>
         <div class="project-buttons">
-          <a href="#calculator" id="open-calc" role="button">↗ Open Calculator</a>
+          <a href="#calc-modal" id="open-calc" role="button">↗ Open Calculator</a>
         </div>
       </div>
     </div>
@@ -740,18 +739,22 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
     "Scientific": "সায়েন্টিফিক",
     "History": "হিস্ট্রি",
     "No history yet": "এখনো কোনো হিস্ট্রি নেই",
+    "About Me": "আমার সম্পর্কে",
+    "Barcode Generator": "বারকোড জেনারেটর",
+    "Create and download barcodes": "বারকোড তৈরি ও ডাউনলোড করুন",
+    "Turn text or numbers into a barcode, preview it instantly, and download it as a PNG image.": "লেখা বা সংখ্যা থেকে বারকোড তৈরি করুন, সঙ্গে সঙ্গে প্রিভিউ দেখুন এবং PNG হিসেবে ডাউনলোড করুন।",
+    "↗ Open Barcode Generator": "↗ বারকোড জেনারেটর খুলুন",
+    "Text or number": "লেখা বা সংখ্যা",
+    "Barcode format": "বারকোড ফরম্যাট",
+    "Enter text or number and press Enter to generate": "লেখা বা সংখ্যা লিখে Enter চাপুন",
+    "Your barcode will appear here after you press Generate or Enter": "Generate বা Enter চাপলে এখানে বারকোড দেখা যাবে",
+    "Please enter text or numbers.": "অনুগ্রহ করে লেখা বা সংখ্যা লিখুন।",
+    "This value is not valid for the selected barcode format.": "নির্বাচিত বারকোড ফরম্যাটের জন্য এই তথ্যটি সঠিক নয়।",
+    "Generate a barcode before downloading.": "ডাউনলোডের আগে একটি বারকোড তৈরি করুন।",
     "QR Code Generator": "QR কোড জেনারেটর",
     "Turn any link into a QR code": "যেকোনো লিংককে QR কোডে বদলান",
     "Type any text or link and get a scannable QR code instantly. Download it as an image.": "যেকোনো লেখা বা লিংক লিখুন, সাথে সাথে স্ক্যান করার মতো QR কোড পেয়ে যাবেন। ছবি হিসেবে ডাউনলোডও করা যায়।",
     "↗ Open QR Generator": "↗ QR জেনারেটর খুলুন",
-    "Barcode Generator": "বারকোড জেনারেটর",
-    "Create a barcode from any text": "যেকোনো লেখা থেকে বারকোড বানান",
-    "Type any text or number and get a Code 128 barcode instantly. Download it as an image.": "যেকোনো লেখা বা নম্বর লিখুন, সাথে সাথে Code 128 বারকোড পেয়ে যাবেন। ছবি হিসেবে ডাউনলোডও করা যায়।",
-    "↗ Open Barcode Generator": "↗ বারকোড জেনারেটর খুলুন",
-    "Text or Number": "লেখা বা নম্বর",
-    "Type text or number and press Enter to generate": "লেখা বা নম্বর লিখে Enter চাপুন",
-    "Your barcode will appear here after you press Generate or Enter": "তৈরি করুন বা Enter চাপার পর এখানে আপনার বারকোড দেখা যাবে",
-    "Only English letters, numbers and symbols are supported.": "শুধু ইংরেজি অক্ষর, সংখ্যা ও চিহ্ন সাপোর্ট করে।",
     "Type text or link and press Enter to generate": "লেখা বা লিংক লিখে Enter চাপুন",
     "Text or URL": "লেখা বা URL",
     "Generate": "তৈরি করুন",
@@ -1074,74 +1077,6 @@ var QRGen=(function(){
   reset();
 })();
 </script>
-<div class="calc-modal" id="bc-modal" role="dialog" aria-modal="true" aria-labelledby="bc-title">
-  <div class="calc qrp">
-    <button class="calc-x qrp-x" id="bc-close" type="button" aria-label="Close">×</button>
-    <div class="qrp-head">
-      <div class="qrp-ico"><svg viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg></div>
-      <div><h3 id="bc-title">Barcode Generator</h3><p>Type text or number and press Enter to generate</p></div>
-    </div>
-    <label class="qrp-lbl" for="bc-text">Text or Number</label>
-    <div class="qrp-row"><input id="bc-text" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="123456789"><button class="qrp-go" id="bc-go" type="button">Generate</button></div>
-    <div class="qrp-box">
-      <canvas id="bc-canvas" width="300" height="150" aria-label="Barcode" hidden></canvas>
-      <div class="qrp-empty" id="bc-empty"><svg viewBox="0 0 24 24"><path d="M4 5v14M7 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg><p>Your barcode will appear here after you press Generate or Enter</p></div>
-      <p class="qrp-msg" id="bc-err" hidden>Only English letters, numbers and symbols are supported.</p>
-    </div>
-    <button class="qrp-dl" id="bc-dl" type="button" disabled><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg><span>Download</span></button>
-  </div>
-</div>
-<script>
-/* Barcode Generator project (Code 128) */
-(function(){
-  /* Code 128 patterns (bar/space widths) */
-  var P="212222,222122,222221,121223,121322,131222,122213,122312,132212,221213,221312,231212,112232,122132,122231,113222,123122,123221,223211,221132,221231,213212,223112,312131,311222,321122,321221,312212,322112,322211,212123,212321,232121,111323,131123,131321,112313,132113,132311,211313,231113,231311,112133,112331,132131,113123,113321,133121,313121,211331,231131,213113,213311,213131,311123,311321,331121,312113,312311,332111,314111,221411,431111,111224,111422,121124,121421,141122,141221,112214,112412,122114,122411,142112,142211,241211,221114,413111,241112,134111,111242,121142,121241,114212,124112,124211,411212,421112,421211,212141,214121,412121,111143,111341,131141,114113,114311,411113,411311,113141,114131,311141,411131,211412,211214,211232,2331112".split(",");
-
-  var $=function(i){return document.getElementById(i)};
-  var modal=$('bc-modal'),openBtn=$('open-bc'),closeBtn=$('bc-close'),txt=$('bc-text'),go=$('bc-go'),cv=$('bc-canvas'),
-      empty=$('bc-empty'),err=$('bc-err'),dl=$('bc-dl'),cur=null,lastFocus=null;
-
-  function encode(s){
-    var codes=[104],sum=104,i,c;
-    for(i=0;i<s.length;i++){c=s.charCodeAt(i);if(c<32||c>126)return null;c-=32;codes.push(c);sum+=c*(i+1)}
-    codes.push(sum%103);codes.push(106);
-    return codes.map(function(k){return P[k]}).join('');
-  }
-  function paint(c,w,label,px){
-    var q=10,t=0,i;for(i=0;i<w.length;i++)t+=+w[i];t+=q*2;
-    var sc=Math.max(1,Math.floor(px/t)),bh=Math.round(t*sc*.32),th=Math.round(sc*14)+10;
-    c.width=t*sc;c.height=bh+th+10;
-    var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';
-    var x=q*sc,bar=true;
-    for(i=0;i<w.length;i++){var n=+w[i]*sc;if(bar)g.fillRect(x,5,n,bh);x+=n;bar=!bar}
-    g.font='600 '+Math.round(sc*12)+'px Arial,sans-serif';g.textAlign='center';g.textBaseline='top';
-    g.fillText(label,c.width/2,bh+10);
-  }
-  function reset(){cur=null;cv.hidden=true;err.hidden=true;empty.hidden=false;dl.disabled=true}
-  function create(){
-    var v=txt.value.trim();if(!v){txt.focus();return}
-    var w=encode(v);
-    if(!w){cur=null;cv.hidden=true;empty.hidden=true;err.hidden=false;dl.disabled=true;return}
-    cur={w:w,v:v};paint(cv,w,v,360);cv.hidden=false;empty.hidden=true;err.hidden=true;dl.disabled=false;
-  }
-  function download(){
-    if(!cur)return;var c=document.createElement('canvas');paint(c,cur.w,cur.v,1400);
-    var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='barcode.png';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-  }
-  function open(){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden';txt.focus()}
-  function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-
-  openBtn.addEventListener('click',function(e){e.preventDefault();open()});
-  closeBtn.addEventListener('click',close);
-  modal.addEventListener('click',function(e){if(e.target===modal)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
-  txt.addEventListener('input',reset);
-  txt.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();create()}});
-  go.addEventListener('click',create);dl.addEventListener('click',download);
-  reset();
-})();
-</script>
 <style>
 /* Contact icon click / call animation */
 .social a{position:relative}
@@ -1179,6 +1114,212 @@ var QRGen=(function(){
   });
 })();
 </script>
+
+<div class="calc-modal" id="barcode-modal" role="dialog" aria-modal="true" aria-labelledby="barcode-title">
+  <div class="calc qrp barcode-panel">
+    <button class="calc-x qrp-x" id="barcode-close" type="button" aria-label="Close">×</button>
+    <div class="qrp-head">
+      <div class="qrp-ico"><svg viewBox="0 0 24 24"><path d="M3 4v16M5 4v16M8 4v16M11 4v16M13 4v16M17 4v16M19 4v16M21 4v16"/></svg></div>
+      <div><h3 id="barcode-title">Barcode Generator</h3><p>Enter text or number and press Enter to generate</p></div>
+    </div>
+    <label class="qrp-lbl" for="barcode-text">Text or number</label>
+    <div class="barcode-input-row">
+      <input id="barcode-text" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Enter text or number">
+      <button class="qrp-go" id="barcode-generate" type="button">Generate</button>
+    </div>
+    <label class="qrp-lbl" for="barcode-format">Barcode format</label>
+    <select id="barcode-format" class="barcode-format">
+      <option value="CODE128">CODE128 (text and numbers)</option>
+      <option value="EAN13">EAN-13 (12 or 13 digits)</option>
+      <option value="UPC">UPC (11 or 12 digits)</option>
+    </select>
+    <div class="qrp-box barcode-preview">
+      <svg id="barcode-svg" role="img" aria-label="Generated barcode" hidden></svg>
+      <div class="qrp-empty" id="barcode-empty">
+        <svg viewBox="0 0 24 24"><path d="M3 4v16M5 4v16M8 4v16M11 4v16M13 4v16M17 4v16M19 4v16M21 4v16"/></svg>
+        <p>Your barcode will appear here after you press Generate or Enter</p>
+      </div>
+      <p class="qrp-msg" id="barcode-error" role="alert" hidden></p>
+    </div>
+    <button class="qrp-dl" id="barcode-download" type="button" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg>
+      <span>Download PNG</span>
+    </button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+/* Barcode Generator: render SVG with JsBarcode and export a PNG preview. */
+(function () {
+  var modal = document.getElementById('barcode-modal');
+  var openBtn = document.getElementById('open-barcode');
+  if (!modal || !openBtn) return;
+
+  var closeBtn = document.getElementById('barcode-close');
+  var input = document.getElementById('barcode-text');
+  var format = document.getElementById('barcode-format');
+  var generateBtn = document.getElementById('barcode-generate');
+  var downloadBtn = document.getElementById('barcode-download');
+  var svg = document.getElementById('barcode-svg');
+  var empty = document.getElementById('barcode-empty');
+  var error = document.getElementById('barcode-error');
+  var lastFocus = null;
+  var generated = false;
+
+  function clearPreview() {
+    generated = false;
+    svg.innerHTML = '';
+    svg.hidden = true;
+    empty.hidden = false;
+    error.hidden = true;
+    downloadBtn.disabled = true;
+  }
+
+  function generate() {
+    var value = input.value.trim();
+    clearPreview();
+    if (!value) {
+      error.textContent = 'Please enter text or numbers.';
+      error.hidden = false;
+      return;
+    }
+    if (!window.JsBarcode) {
+      error.textContent = 'Barcode library could not load. Check your internet connection and try again.';
+      error.hidden = false;
+      return;
+    }
+    try {
+      JsBarcode(svg, value, {
+        format: format.value,
+        lineColor: '#111827',
+        background: '#ffffff',
+        width: 2,
+        height: 82,
+        margin: 12,
+        displayValue: true,
+        font: 'Arial',
+        fontSize: 13,
+        textMargin: 4
+      });
+      svg.hidden = false;
+      empty.hidden = true;
+      generated = true;
+      downloadBtn.disabled = false;
+    } catch (e) {
+      clearPreview();
+      error.textContent = 'This value is not valid for the selected barcode format.';
+      error.hidden = false;
+    }
+  }
+
+  function downloadPNG() {
+    if (!generated) {
+      error.textContent = 'Generate a barcode before downloading.';
+      error.hidden = false;
+      return;
+    }
+    var xml = new XMLSerializer().serializeToString(svg);
+    var svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+    var objectUrl = URL.createObjectURL(svgBlob);
+    var image = new Image();
+    image.onload = function () {
+      var canvas = document.createElement('canvas');
+      var scale = 3;
+      canvas.width = Math.ceil(image.width * scale);
+      canvas.height = Math.ceil(image.height * scale);
+      var context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(objectUrl);
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          error.textContent = 'Could not create the PNG file. Please try again.';
+          error.hidden = false;
+          return;
+        }
+        var linkUrl = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = linkUrl;
+        link.download = 'barcode.png';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(linkUrl); }, 1000);
+      }, 'image/png');
+    };
+    image.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
+      error.textContent = 'Could not prepare the barcode image. Please generate it again.';
+      error.hidden = false;
+    };
+    image.src = objectUrl;
+  }
+
+  function openModal() {
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    input.focus();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  openBtn.addEventListener('click', function (event) {
+    event.preventDefault();
+    openModal();
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+  });
+  generateBtn.addEventListener('click', generate);
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      generate();
+    }
+  });
+  input.addEventListener('input', clearPreview);
+  format.addEventListener('change', clearPreview);
+  downloadBtn.addEventListener('click', downloadPNG);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  clearPreview();
+})();
+</script>
+<style>
+.barcode-panel { max-width: 390px; }
+.barcode-input-row { display:flex; gap:8px; align-items:stretch; }
+.barcode-input-row input {
+  min-width:0; flex:1; width:100%; box-sizing:border-box;
+  background:#07101f; color:#fff; border:1px solid rgba(255,255,255,.12);
+  border-radius:10px; padding:12px; font:inherit; font-size:13px;
+}
+.barcode-input-row input:focus,.barcode-format:focus {
+  outline:2px solid var(--gold); outline-offset:2px;
+}
+.barcode-format {
+  width:100%; box-sizing:border-box; padding:11px 12px; border-radius:10px;
+  color:#fff; background:#07101f; border:1px solid rgba(255,255,255,.12);
+  font:inherit; font-size:13px; margin-bottom:12px;
+}
+.barcode-format option { color:#111; background:#fff; }
+.barcode-preview { min-height:150px; display:flex; align-items:center; justify-content:center; overflow:auto; }
+#barcode-svg { display:block; max-width:100%; height:auto; background:#fff; border-radius:8px; }
+#barcode-svg[hidden] { display:none; }
+#barcode-error { color:#ffb4ab; text-align:center; font-size:12px; }
+.barcode-panel .qrp-dl:disabled { opacity:.45; cursor:not-allowed; }
+@media(max-width:420px) {
+  .barcode-panel { max-width:calc(100vw - 32px); padding:15px; }
+  .barcode-input-row { flex-direction:column; }
+  .barcode-input-row .qrp-go { width:100%; }
+}
+</style>
+
 </body>
 </html>
-
