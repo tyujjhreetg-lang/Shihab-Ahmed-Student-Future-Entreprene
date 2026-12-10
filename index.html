@@ -1510,7 +1510,7 @@ card.className='project-card';
 card.innerHTML='<div class="project-preview"><h3>AI & Coding</h3><p>AI Coding Assistant</p></div><div class="project-content"><h3>AI & Coding</h3><p>Ask the AI a coding question.</p><div class="project-buttons"><a href="#ai-box" id="open-ai">↗ Ask AI</a></div></div>';
 document.querySelector('.projects-grid').appendChild(card);
 $('open-ai').onclick=function(e){e.preventDefault();$('ai-box').showModal()};
-$('ai-close').onclick=function(){$('ai-box').close()};
+$('ai-close').onclick=function(){$('ai-box').close();$('ai-log').textContent='কোডিং নিয়ে প্রশ্ন করুন।';$('ai-q').value='';h=[]};
 $('ai-send').onclick=async function(){
 var q=$('ai-q').value.trim(),b=this;if(!q)return;
 var m=h.concat({role:'user',content:q}),out=document.createElement('p');
