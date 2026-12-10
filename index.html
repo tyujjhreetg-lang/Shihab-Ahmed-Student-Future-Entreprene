@@ -1134,7 +1134,7 @@ var QRGen=(function(){
       <option value="UPC">UPC (11 or 12 digits)</option>
     </select>
     <div class="qrp-box barcode-preview">
-      <canvas id="barcode-svg" role="img" aria-label="Generated barcode" hidden></canvas>
+      <svg id="barcode-svg" role="img" aria-label="Generated barcode" hidden></svg>
       <div class="qrp-empty" id="barcode-empty">
         <svg viewBox="0 0 24 24"><path d="M3 4v16M5 4v16M8 4v16M11 4v16M13 4v16M17 4v16M19 4v16M21 4v16"/></svg>
         <p>Your barcode will appear here after you press Generate or Enter</p>
@@ -1168,6 +1168,7 @@ var QRGen=(function(){
 
   function clearPreview() {
     generated = false;
+    svg.innerHTML = '';
     svg.hidden = true;
     empty.hidden = false;
     error.hidden = true;
@@ -1190,12 +1191,15 @@ var QRGen=(function(){
     try {
       JsBarcode(svg, value, {
         format: format.value,
-        lineColor: '#000000',
+        lineColor: '#111827',
         background: '#ffffff',
         width: 2,
-        height: 100,
-        margin: 14,
-        displayValue: false
+        height: 82,
+        margin: 12,
+        displayValue: true,
+        font: 'Arial',
+        fontSize: 13,
+        textMargin: 4
       });
       svg.hidden = false;
       empty.hidden = true;
@@ -1209,18 +1213,25 @@ var QRGen=(function(){
   }
 
   function downloadPNG() {
-    var value = input.value.trim();
-    if (!generated || !value) {
+    if (!generated) {
       error.textContent = 'Generate a barcode before downloading.';
       error.hidden = false;
       return;
     }
-    try {
+    var xml = new XMLSerializer().serializeToString(svg);
+    var svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+    var objectUrl = URL.createObjectURL(svgBlob);
+    var image = new Image();
+    image.onload = function () {
       var canvas = document.createElement('canvas');
-      JsBarcode(canvas, value, {
-        format: format.value, lineColor: '#000000', background: '#ffffff',
-        width: 6, height: 300, margin: 40, displayValue: false
-      });
+      var scale = 3;
+      canvas.width = Math.ceil(image.width * scale);
+      canvas.height = Math.ceil(image.height * scale);
+      var context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(objectUrl);
       canvas.toBlob(function (blob) {
         if (!blob) {
           error.textContent = 'Could not create the PNG file. Please try again.';
@@ -1236,10 +1247,13 @@ var QRGen=(function(){
         link.remove();
         setTimeout(function () { URL.revokeObjectURL(linkUrl); }, 1000);
       }, 'image/png');
-    } catch (e) {
+    };
+    image.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
       error.textContent = 'Could not prepare the barcode image. Please generate it again.';
       error.hidden = false;
-    }
+    };
+    image.src = objectUrl;
   }
 
   function openModal() {
@@ -1297,8 +1311,6 @@ var QRGen=(function(){
 .barcode-format option { color:#111; background:#fff; }
 .barcode-preview { min-height:150px; display:flex; align-items:center; justify-content:center; overflow:auto; }
 #barcode-svg { display:block; max-width:100%; height:auto; background:#fff; border-radius:8px; }
-.barcode-preview { flex-direction:column; gap:10px; }
-.barcode-preview [hidden], #barcode-empty[hidden], #barcode-error[hidden] { display:none !important; }
 #barcode-svg[hidden] { display:none; }
 #barcode-error { color:#ffb4ab; text-align:center; font-size:12px; }
 .barcode-panel .qrp-dl:disabled { opacity:.45; cursor:not-allowed; }
@@ -1309,5 +1321,172 @@ var QRGen=(function(){
 }
 </style>
 
+<!-- ===== IMAGE CROP TOOL: paste this whole block just above </body> ===== -->
+<style>
+.crp-pick{display:block;text-align:center;padding:13px;margin-bottom:12px;border:1.5px dashed var(--gold);border-radius:14px;color:var(--gold);font-weight:700;cursor:pointer}
+.crp-pick input{position:absolute;width:1px;height:1px;opacity:0}
+.crp-pick:focus-within{outline:3px solid var(--gold)}
+.crp-ratios{display:flex;gap:6px;margin-bottom:12px}
+.crp-ratios button{flex:1;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.07);color:#cfd8ea;font-weight:700;cursor:pointer}
+.crp-ratios button.on{background:var(--gold);color:var(--navy)}
+.crp-stage{text-align:center;margin:0 -10px 4px;padding:12px 10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.crp-wrap{position:relative;display:inline-block;overflow:hidden;max-width:100%;line-height:0;touch-action:none;user-select:none}
+.crp-wrap canvas{max-width:100%;max-height:44vh;pointer-events:none}
+.crp-box{position:absolute;box-sizing:border-box;border:2px solid var(--gold);box-shadow:0 0 0 2000px rgba(0,0,0,.6);cursor:move;background:linear-gradient(90deg,transparent 33%,rgba(255,255,255,.45) 33% calc(33% + 1px),transparent 0 66%,rgba(255,255,255,.45) 66% calc(66% + 1px),transparent 0),linear-gradient(transparent 33%,rgba(255,255,255,.45) 33% calc(33% + 1px),transparent 0 66%,rgba(255,255,255,.45) 66% calc(66% + 1px),transparent 0)}
+.crp-h{position:absolute;width:32px;height:32px;border:0 solid var(--gold)}
+.crp-h[data-c=nw]{left:-2px;top:-2px;border-width:5px 0 0 5px;cursor:nwse-resize}
+.crp-h[data-c=ne]{right:-2px;top:-2px;border-width:5px 5px 0 0;cursor:nesw-resize}
+.crp-h[data-c=sw]{left:-2px;bottom:-2px;border-width:0 0 5px 5px;cursor:nesw-resize}
+.crp-h[data-c=se]{right:-2px;bottom:-2px;border-width:0 5px 5px 0;cursor:nwse-resize}
+.crp-tools button{font-size:13px}
+.crp-size{text-align:center;font-size:13px;color:#9aa7bd;margin:0 0 12px}
+#crop-modal [hidden]{display:none!important}
+</style>
+
+<div class="calc-modal" id="crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+  <div class="calc qrp">
+    <button class="calc-x qrp-x" id="crop-close" type="button" aria-label="Close">×</button>
+    <div class="qrp-head"><div><h3 id="crop-title" data-bn="ইমেজ ক্রপ টুল">Image Crop Tool</h3>
+      <p data-bn="ভেতরে টেনে সরান, পাশ বা কোণা টেনে ছোট-বড় করুন">Drag inside to move, drag a side or corner to resize</p></div></div>
+    <label class="crp-pick"><span data-bn="ছবি বাছাই করুন">Choose an image</span><input type="file" id="crop-file" accept="image/*"></label>
+    <div class="crp-ratios" id="crop-ratios">
+      <button type="button" class="on" data-r="0">Free</button><button type="button" data-r="1">1:1</button><button type="button" data-r="0.8">4:5</button><button type="button" data-r="1.7777778">16:9</button>
+    </div>
+    <div class="crp-stage" id="crop-stage" hidden>
+      <div class="crp-wrap" id="crop-wrap"><canvas id="crop-img"></canvas><div class="crp-box" id="crop-box" tabindex="0" aria-label="Crop area, move with arrow keys"><span class="crp-h" data-c="nw"></span><span class="crp-h" data-c="ne"></span><span class="crp-h" data-c="sw"></span><span class="crp-h" data-c="se"></span></div></div>
+    </div>
+    <div class="crp-ratios crp-tools" id="crop-tools" hidden><button type="button" data-a="rotate" data-bn="ঘোরান">Rotate</button><button type="button" data-a="flip" data-bn="উল্টান">Flip</button><button type="button" data-a="reset" data-bn="রিসেট">Reset</button></div>
+    <p class="crp-size" id="crop-size" role="status"></p>
+    <button class="qrp-dl" id="crop-dl" type="button" disabled><span data-bn="ক্রপ করা ছবি ডাউনলোড">Download cropped image</span></button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var grid=document.querySelector('.projects-grid');
+  if(!grid)return;
+  var card=document.createElement('div');
+  card.className='project-card';
+  card.innerHTML='<div class="project-preview"><svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg><h3 data-bn="ইমেজ ক্রপ টুল">Image Crop Tool</h3><p data-bn="সহজে ছবি কাটুন">Cut your photos easily</p></div>'+
+    '<div class="project-content"><h3 data-bn="ইমেজ ক্রপ টুল">Image Crop Tool</h3><p data-bn="ছবি বাছাই করে পছন্দমতো কাটুন ও ডাউনলোড করুন। ছবি আপনার ফোনেই থাকে।">Choose a photo, crop it and download it. Your photo stays on your device.</p>'+
+    '<div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>'+
+    '<div class="project-buttons"><a href="#crop-modal" id="open-crop" role="button" data-bn="↗ ক্রপ টুল খুলুন">↗ Open Crop Tool</a></div></div>';
+  grid.appendChild(card);
+
+  var $=function(i){return document.getElementById(i)};
+  var modal=$('crop-modal'),img=$('crop-img'),box=$('crop-box'),wrap=$('crop-wrap'),dl=$('crop-dl');
+  var W=0,H=0,c={x:0,y:0,w:0,h:0},ratio=0,drag=null,type='image/png',name='image',orig=null,job=0;
+  function say(en,bn){$('crop-size').textContent=$('lang')&&$('lang').value==='bn'?bn:en}
+  function ready(on){$('crop-stage').hidden=!on;$('crop-tools').hidden=!on;dl.disabled=!on;if(!on)W=H=0}
+  function paint(src,turn,flip){
+    var t=document.createElement('canvas'),w=src.width,h=src.height,g;
+    t.width=turn?h:w;t.height=turn?w:h;g=t.getContext('2d');
+    if(turn){g.translate(h,0);g.rotate(Math.PI/2)}
+    if(flip){g.translate(w,0);g.scale(-1,1)}
+    g.drawImage(src,0,0);
+    W=img.width=t.width;H=img.height=t.height;img.getContext('2d').drawImage(t,0,0);reset();
+  }
+  function draw(){
+    box.style.left=c.x/W*100+'%';box.style.top=c.y/H*100+'%';
+    box.style.width=c.w/W*100+'%';box.style.height=c.h/H*100+'%';
+    $('crop-size').textContent=Math.round(c.w)+' × '+Math.round(c.h)+' px';
+  }
+  function reset(){
+    c.w=W*.8;c.h=H*.8;
+    if(ratio){if(c.w/c.h>ratio)c.w=c.h*ratio;else c.h=c.w/ratio}
+    c.x=(W-c.w)/2;c.y=(H-c.h)/2;draw();
+  }
+  function load(f){
+    if(!f)return;
+    var id=++job,url=URL.createObjectURL(f),im=new Image();
+    ready(false);say('Opening…','খোলা হচ্ছে…');
+    im.onload=function(){
+      URL.revokeObjectURL(url);if(id!==job)return;
+      var k=Math.min(1,Math.sqrt(16e6/(im.naturalWidth*im.naturalHeight)));
+      orig=document.createElement('canvas');
+      orig.width=Math.round(im.naturalWidth*k);orig.height=Math.round(im.naturalHeight*k);
+      orig.getContext('2d').drawImage(im,0,0,orig.width,orig.height);
+      type=f.type==='image/jpeg'?'image/jpeg':'image/png';
+      name=f.name.replace(/\.[^.]+$/,'');
+      ready(true);paint(orig);
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);if(id===job)say('This image could not be opened. Try a JPG or PNG.','ছবিটি খোলা যায়নি। JPG বা PNG দিন।')};
+    im.src=url;
+  }
+  $('crop-file').addEventListener('change',function(){load(this.files[0]);this.value=''});
+  modal.addEventListener('dragover',function(e){e.preventDefault()});
+  modal.addEventListener('drop',function(e){e.preventDefault();load(e.dataTransfer.files[0])});
+  $('crop-tools').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||!W)return;
+    var act=b.getAttribute('data-a');
+    if(act==='reset')paint(orig);else paint(img,act==='rotate',act==='flip');
+  });
+  $('crop-ratios').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    ratio=+b.getAttribute('data-r');
+    [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+    if(W)reset();
+  });
+  function clamp(v,a,b){return Math.min(Math.max(v,a),b)}
+  var stage=$('crop-stage');
+  stage.addEventListener('pointerdown',function(e){
+    if(!W||drag||e.button>0)return;
+    e.preventDefault();
+    var r=wrap.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,out=28*k;
+    var inX=Math.min(out,c.w/4),inY=Math.min(out,c.h/4);
+    var nearX=x>=c.x-out&&x<=c.x+c.w+out,nearY=y>=c.y-out&&y<=c.y+c.h+out;
+    var L=nearY&&x>=c.x-out&&x<=c.x+inX,R=!L&&nearY&&x>=c.x+c.w-inX&&x<=c.x+c.w+out;
+    var T=nearX&&y>=c.y-out&&y<=c.y+inY,B=!T&&nearX&&y>=c.y+c.h-inY&&y<=c.y+c.h+out;
+    if(!(L||R||T||B)&&!(x>c.x&&x<c.x+c.w&&y>c.y&&y<c.y+c.h)){c.x=clamp(x-c.w/2,0,W-c.w);c.y=clamp(y-c.h/2,0,H-c.h);draw()}
+    drag={id:e.pointerId,L:L,R:R,T:T,B:B,px:e.clientX,py:e.clientY,x:c.x,y:c.y,w:c.w,h:c.h,s:k};
+  });
+  window.addEventListener('pointermove',function(e){
+    var d=drag;if(!d||e.pointerId!==d.id)return;
+    var dx=(e.clientX-d.px)*d.s,dy=(e.clientY-d.py)*d.s;
+    if(!(d.L||d.R||d.T||d.B)){c.x=clamp(d.x+dx,0,W-c.w);c.y=clamp(d.y+dy,0,H-c.h);draw();return}
+    var ax=d.L?d.x+d.w:d.x,ay=d.T?d.y+d.h:d.y,mw=d.L?ax:W-ax,mh=d.T?ay:H-ay,min=24*d.s;
+    var w=clamp(d.w+(d.L?-dx:d.R?dx:0),Math.min(min,mw),mw),h=clamp(d.h+(d.T?-dy:d.B?dy:0),Math.min(min,mh),mh);
+    if(ratio){if(!(d.L||d.R))w=h*ratio;w=Math.min(w,mw,mh*ratio);h=w/ratio}
+    c.w=w;c.h=h;c.x=d.L?ax-w:ax;c.y=d.T?ay-h:ay;draw();
+  });
+  stage.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+  box.addEventListener('keydown',function(e){
+    var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m)return;
+    e.preventDefault();var n=e.shiftKey?10:1;
+    c.x=clamp(c.x+m[0]*n,0,W-c.w);c.y=clamp(c.y+m[1]*n,0,H-c.h);draw();
+  });
+  ['pointerup','pointercancel'].forEach(function(n){window.addEventListener(n,function(){drag=null})});
+
+  dl.addEventListener('click',function(){
+    var cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(c.w));cv.height=Math.max(1,Math.round(c.h));
+    cv.getContext('2d').drawImage(img,c.x,c.y,c.w,c.h,0,0,cv.width,cv.height);
+    cv.toBlob(function(blob){
+      if(!blob){say('Could not save. Crop a smaller area.','সেভ করা যায়নি। ছোট অংশ ক্রপ করুন।');return}
+      var a=document.createElement('a'),u=URL.createObjectURL(blob);
+      a.href=u;a.download=name+'-cropped.'+(type==='image/jpeg'?'jpg':'png');
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},1000);
+    },type,.95);
+  });
+
+  function close(){modal.classList.remove('open');document.body.style.overflow=''}
+  $('open-crop').addEventListener('click',function(e){e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden'});
+  $('crop-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+
+  var sel=$('lang');
+  function lang(){
+    [card,modal].forEach(function(r){[].forEach.call(r.querySelectorAll('[data-bn]'),function(el){
+      if(!el.hasAttribute('data-en'))el.setAttribute('data-en',el.textContent);
+      el.textContent=el.getAttribute(sel&&sel.value==='bn'?'data-bn':'data-en');
+    })});
+  }
+  if(sel)sel.addEventListener('change',lang);
+  lang();
+})();
+</script>
+<!-- ===== END IMAGE CROP TOOL ===== -->
 </body>
 </html>
