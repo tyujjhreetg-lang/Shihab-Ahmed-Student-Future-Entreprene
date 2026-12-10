@@ -499,7 +499,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 <a class="logo" href="#home" aria-label="SHA home"><svg viewBox="0 0 24 24"><path d="M15 2 5 13h5l-3 9 11-12h-6z"/></svg>SHA</a>
 <button class="burger" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">☰</button>
 <nav><ul id="m">
-<li><a class="on" href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li>
+<li><a href="#projects">Projects</a></li><li><a href="#pdf-box" onclick="event.preventDefault();document.getElementById('pdf-box').showModal()">PDF Tool</a></li>
 </ul></nav>
 <div class="hd-right"><button class="theme-btn" id="theme" type="button" aria-label="Toggle light / dark mode" title="Light / Dark"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><div class="lang-tg" role="group" aria-label="Language" data-l="en"><span class="lt-thumb" aria-hidden="true"></span><button type="button" data-v="en" aria-pressed="true" title="English">EN</button><button type="button" data-v="bn" aria-pressed="false" title="বাংলা">বাং</button></div><select id="lang" aria-label="Language" hidden><option value="en">EN</option><option value="bn">বাংলা</option></select></div>
 </div>
@@ -1539,6 +1539,74 @@ set('#open-ai','↗ Ask AI','↗ এআইকে প্রশ্ন করুন
 }
 if(sel)sel.addEventListener('change',lang);
 lang();
+})();
+</script>
+    <style>
+#pdf-box{width:94vw;max-width:640px;max-height:88vh;padding:16px;border:2px solid #f6c55a;border-radius:16px;background:#0a1628;color:#fff}
+#pdf-box[open]{display:flex;flex-direction:column;gap:12px}
+#pdf-box .pt{display:flex;gap:6px;flex-wrap:wrap}
+#pdf-box .pt button{flex:1;min-width:120px;padding:10px;border:1px solid #f6c55a;border-radius:10px;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+#pdf-box .pt button[aria-pressed="true"]{background:#f6c55a;color:#0a1628}
+#pdf-box label.drop{display:block;padding:22px;border:2px dashed rgba(246,197,90,.6);border-radius:12px;text-align:center;cursor:pointer}
+#pdf-box input[type=file]{display:none}
+#pdf-files{margin:0;padding:0;list-style:none;overflow:auto;max-height:30vh}
+#pdf-files li{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px}
+#pdf-files li span{flex:1;overflow-wrap:anywhere}
+#pdf-files li button{padding:4px 9px;border:0;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+#pdf-range{font-size:16px;padding:10px;border-radius:10px;border:0}
+#pdf-box .act{display:flex;gap:8px}
+#pdf-box .act button{flex:1;padding:11px;border:0;border-radius:10px;background:#f6c55a;color:#0a1628;font-weight:700;cursor:pointer}
+#pdf-box .act button.sec2{background:rgba(255,255,255,.12);color:#fff}
+#pdf-msg{min-height:1.4em;font-size:14px;color:#f6c55a}
+</style>
+<dialog id="pdf-box" aria-labelledby="pdf-title">
+<h3 id="pdf-title" style="font-family:Merriweather,serif">PDF & Document Tool</h3>
+<div class="pt" role="group"><button type="button" data-t="img" aria-pressed="true">Images → PDF</button><button type="button" data-t="merge" aria-pressed="false">Merge PDFs</button><button type="button" data-t="split" aria-pressed="false">Extract pages</button></div>
+<label class="drop" for="pdf-in"><b id="pdf-drop">Choose files</b><br><small id="pdf-hint"></small><input id="pdf-in" type="file" multiple></label>
+<ul id="pdf-files"></ul>
+<input id="pdf-range" placeholder="1-3, 5" hidden>
+<div id="pdf-msg" role="status"></div>
+<div class="act"><button type="button" class="sec2" id="pdf-close">Close</button><button type="button" id="pdf-go">Create PDF</button></div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},sel=$('lang'),mode='img',files=[];
+var T={en:{title:'PDF & Document Tool',sub:'PDF Tools',desc:'Turn images into a PDF, merge PDFs, or pull out pages — right in your browser.',open:'↗ Open tool',img:'Images → PDF',merge:'Merge PDFs',split:'Extract pages',drop:'Choose files',hImg:'JPG or PNG. Order below = page order.',hMerge:'Two or more PDF files, in order.',hSplit:'One PDF, then type the pages you want.',go:'Create PDF',close:'Close',work:'Working…',done:'Done — your PDF is downloading.',need:'Add files first.',need2:'Add at least two PDFs.',bad:'Type pages like 1-3, 5.',err:'Could not read this file: ',lib:'PDF library did not load. Check your internet and reload.'},
+bn:{title:'পিডিএফ ও ডকুমেন্ট টুল',sub:'পিডিএফ টুলস',desc:'ছবি থেকে পিডিএফ, পিডিএফ জোড়া দেওয়া বা পেজ আলাদা করা — সরাসরি ব্রাউজারে।',open:'↗ টুল খুলুন',img:'ছবি → পিডিএফ',merge:'পিডিএফ জোড়া',split:'পেজ আলাদা',drop:'ফাইল বাছাই করুন',hImg:'JPG বা PNG। নিচের ক্রমই পেজের ক্রম।',hMerge:'দুই বা তার বেশি পিডিএফ, ক্রম অনুযায়ী।',hSplit:'একটি পিডিএফ দিন, তারপর পেজ নম্বর লিখুন।',go:'পিডিএফ তৈরি করুন',close:'বন্ধ করুন',work:'কাজ চলছে…',done:'হয়ে গেছে — পিডিএফ ডাউনলোড হচ্ছে।',need:'আগে ফাইল যোগ করুন।',need2:'অন্তত দুটি পিডিএফ দিন।',bad:'এভাবে লিখুন: 1-3, 5',err:'ফাইলটি পড়া যায়নি: ',lib:'পিডিএফ লাইব্রেরি লোড হয়নি। ইন্টারনেট দেখে রিলোড করুন।'}};
+function L(){return T[sel&&sel.value==='bn'?'bn':'en']}
+var card=document.createElement('div');card.className='project-card';
+card.innerHTML='<div class="project-preview"><svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 13h8M9 17h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><h3></h3><p></p></div><div class="project-content"><h3></h3><p class="pd"></p><div class="project-tags"><span>PDF</span><span>JavaScript</span><span>pdf-lib</span></div><div class="project-buttons"><a href="#pdf-box" id="open-pdf"></a></div></div>';
+document.querySelector('.projects-grid').appendChild(card);
+function render(){var t=L();
+card.querySelectorAll('h3').forEach(function(h){h.textContent=t.title});
+card.querySelector('.project-preview p').textContent=t.sub;card.querySelector('.pd').textContent=t.desc;$('open-pdf').textContent=t.open;
+$('pdf-title').textContent=t.title;$('pdf-drop').textContent=t.drop;$('pdf-close').textContent=t.close;
+document.querySelectorAll('#pdf-box .pt button').forEach(function(b){b.textContent=t[b.dataset.t];b.setAttribute('aria-pressed',b.dataset.t===mode)});
+$('pdf-hint').textContent=t[{img:'hImg',merge:'hMerge',split:'hSplit'}[mode]];
+$('pdf-go').textContent=t.go;$('pdf-range').hidden=mode!=='split';
+$('pdf-in').accept=mode==='img'?'image/jpeg,image/png':'application/pdf';$('pdf-in').multiple=mode!=='split';
+var ul=$('pdf-files');ul.innerHTML='';files.forEach(function(f,i){var li=document.createElement('li'),s=document.createElement('span');s.textContent=(i+1)+'. '+f.name;li.append(s);
+[['↑',-1],['↓',1],['✕',0]].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=function(){if(a[1]){var j=i+a[1];if(j<0||j>=files.length)return;files.splice(j,0,files.splice(i,1)[0])}else files.splice(i,1);render()};li.append(b)});ul.append(li)})}
+document.querySelectorAll('#pdf-box .pt button').forEach(function(b){b.onclick=function(){mode=b.dataset.t;files=[];$('pdf-msg').textContent='';render()}});
+$('pdf-in').onchange=function(){var f=[].slice.call(this.files);files=mode==='split'?f.slice(0,1):files.concat(f);this.value='';render()};
+$('open-pdf').onclick=function(e){e.preventDefault();$('pdf-box').showModal()};
+$('pdf-close').onclick=function(){$('pdf-box').close()};
+function pages(str,n){var out=[];str.split(',').forEach(function(p){var m=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)return;var a=+m[1],b=+(m[2]||m[1]);for(var k=a;k<=b;k++)if(k>=1&&k<=n)out.push(k-1)});return out}
+function save(bytes,name){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+$('pdf-go').onclick=async function(){var t=L(),msg=$('pdf-msg'),b=this;
+if(!window.PDFLib){msg.textContent=t.lib;return}
+if(!files.length){msg.textContent=t.need;return}
+if(mode==='merge'&&files.length<2){msg.textContent=t.need2;return}
+var P=PDFLib.PDFDocument,out=await P.create(),cur;b.disabled=true;msg.textContent=t.work;
+try{
+if(mode==='img'){for(cur of files){var buf=await cur.arrayBuffer(),img=/png$/i.test(cur.type)?await out.embedPng(buf):await out.embedJpg(buf);var pg=out.addPage([img.width,img.height]);pg.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}}
+else if(mode==='merge'){for(cur of files){var src=await P.load(await cur.arrayBuffer());(await out.copyPages(src,src.getPageIndices())).forEach(function(p){out.addPage(p)})}}
+else{cur=files[0];var s=await P.load(await cur.arrayBuffer()),idx=pages($('pdf-range').value,s.getPageCount());if(!idx.length){msg.textContent=t.bad;b.disabled=false;return}(await out.copyPages(s,idx)).forEach(function(p){out.addPage(p)})}
+save(await out.save(),mode==='img'?'images.pdf':mode==='merge'?'merged.pdf':'pages.pdf');msg.textContent=t.done;
+}catch(e){msg.textContent=t.err+(cur?cur.name:'')}
+b.disabled=false};
+if(sel)sel.addEventListener('change',render);render();
 })();
 </script>
 </body>
