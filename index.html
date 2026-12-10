@@ -1524,5 +1524,22 @@ b.disabled=false;
 };
 })();
 </script>
+    <script>
+(function(){
+var card=document.getElementById('open-ai').closest('.project-card'),sel=document.getElementById('lang');
+card.querySelector('.project-preview').insertAdjacentHTML('afterbegin','<svg class="pv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>');
+card.querySelector('.project-buttons').insertAdjacentHTML('beforebegin','<div class="project-tags"><span>AI</span><span>JavaScript</span><span>Cloudflare</span></div>');
+function lang(){
+var bn=sel&&sel.value==='bn';
+function set(q,en,b){card.querySelectorAll(q).forEach(function(el){el.textContent=bn?b:en})}
+set('h3','AI & Coding','এআই ও কোডিং');
+set('.project-preview p','AI Coding Assistant','এআই কোডিং সহকারী');
+set('.project-content p','Ask the AI a coding question.','এআইকে কোডিং নিয়ে প্রশ্ন করুন।');
+set('#open-ai','↗ Ask AI','↗ এআইকে প্রশ্ন করুন');
+}
+if(sel)sel.addEventListener('change',lang);
+lang();
+})();
+</script>
 </body>
 </html>
