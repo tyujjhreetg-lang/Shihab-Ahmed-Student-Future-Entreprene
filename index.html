@@ -1488,5 +1488,41 @@ var QRGen=(function(){
 })();
 </script>
 <!-- ===== END IMAGE CROP TOOL ===== -->
+    <!-- AI CHAT -->
+<style>
+#ai-box{width:94vw;max-width:640px;height:80vh;padding:12px;border:2px solid #f6c55a;border-radius:16px;background:#0a1628;color:#fff}
+#ai-box[open]{display:flex;flex-direction:column;gap:8px}
+#ai-log{flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#ai-q{font-size:16px;padding:10px;border-radius:10px}
+#ai-box button{padding:10px;border:0;border-radius:10px;background:#f6c55a;color:#0a1628;font-weight:700}
+</style>
+<dialog id="ai-box">
+<button id="ai-close" type="button">✕ Close</button>
+<div id="ai-log" role="log">কোডিং নিয়ে প্রশ্ন করুন।</div>
+<textarea id="ai-q" rows="2" maxlength="2000" placeholder="প্রশ্ন লিখুন…"></textarea>
+<button id="ai-send" type="button">Send</button>
+</dialog>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},h=[];
+var card=document.createElement('div');
+card.className='project-card';
+card.innerHTML='<div class="project-preview"><h3>AI & Coding</h3><p>AI Coding Assistant</p></div><div class="project-content"><h3>AI & Coding</h3><p>Ask the AI a coding question.</p><div class="project-buttons"><a href="#ai-box" id="open-ai">↗ Ask AI</a></div></div>';
+document.querySelector('.projects-grid').appendChild(card);
+$('open-ai').onclick=function(e){e.preventDefault();$('ai-box').showModal()};
+$('ai-close').onclick=function(){$('ai-box').close()};
+$('ai-send').onclick=async function(){
+var q=$('ai-q').value.trim(),b=this;if(!q)return;
+var m=h.concat({role:'user',content:q}),out=document.createElement('p');
+$('ai-log').append('\n\nআপনি: '+q,out);out.textContent='লিখছে…';b.disabled=true;$('ai-q').value='';
+try{
+var r=await fetch('https://frosty-bonus-493b.tyujjhreetg.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:m})});
+var d=await r.json();if(!d.answer)throw new Error(d.error);
+out.textContent=d.answer;h=m.concat({role:'assistant',content:d.answer.slice(0,6000)}).slice(-6);
+}catch(e){out.textContent='সমস্যা: '+e.message}
+b.disabled=false;
+};
+})();
+</script>
 </body>
 </html>
